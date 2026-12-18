@@ -1,0 +1,101 @@
+{
+  "id": "antigravity",
+  "label": "Antigravity",
+  "delivery": {
+    "kind": "file",
+    "format": "antigravity",
+    "file": "{name}/SKILL.md",
+    "scope_hint": ".agents/skills"
+  },
+  "fields": {
+    "model": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://antigravity.google/docs/skills.md: SKILL.md front matter carries name and description only; model is set per session via agy --model; record:antigravity-agent-delivery-and-adapter-fields-measured (agy 1.5.21, 2026-12-02)",
+      "verified": "2026-12-02"
+    },
+    "effort": {
+      "key": null,
+      "map": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
+      },
+      "state": "text_only",
+      "source": "https://antigravity.google/docs/skills.md: SKILL.md has no effort field; effort is set per session via agy --effort; record:antigravity-agent-delivery-and-adapter-fields-measured (agy 1.5.21, 2026-12-02)",
+      "verified": "2026-12-02",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "https://antigravity.google/docs/skills.md: no turn or step limit field in SKILL.md; record:antigravity-agent-delivery-and-adapter-fields-measured (agy 1.5.21, 2026-12-02): --settings maxTurns is an unknown setting, only --print-timeout",
+      "verified": "2026-12-02"
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://antigravity.google/docs/skills.md: SKILL.md has no per-skill tool denylist; PreToolUse hooks in hooks.json are global; record:antigravity-agent-delivery-and-adapter-fields-measured (agy 1.5.21, 2026-12-02)",
+      "verified": "2026-12-02"
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://antigravity.google/docs/skills.md: SKILL.md has no per-skill tool restriction field",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://antigravity.google/docs/mcp.md: MCP servers are configured in Antigravity MCP settings; SKILL.md has no tool filter",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "the server name the user gave Vinc in Antigravity MCP settings",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "https://antigravity.google/docs/skills.md: no per-skill isolation field; agy --sandbox is per session",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "https://antigravity.google/docs/permissions.md: approval mode is per session via agy --mode, not per skill",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://antigravity.google/docs/hooks.md: hooks live globally in ~/.gemini/config/hooks.json or .agents/hooks.json, not per skill; record:antigravity-agent-delivery-and-adapter-fields-measured (agy 1.5.21, 2026-12-02)",
+      "verified": "2026-12-02"
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://antigravity.google/docs/skills.md: subagent delegation is controlled by the session, not SKILL.md",
+      "verified": null
+    }
+  }
+}

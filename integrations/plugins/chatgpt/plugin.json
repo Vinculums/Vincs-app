@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vinc",
+  "version": "1.0.1",
+  "description": "Your Vinc graph in ChatGPT and Codex: search and read it, run your Agent roles, and watch them for changes.",
+  "author": {
+    "name": "도헌 정",
+    "email": "support@vincs.io",
+    "url": "https://vincs.io"
+  },
+  "homepage": "https://vincs.io/docs/mcp/",
+  "repository": "https://github.com/Vinculums/Vincs-app",
+  "license": "Apache-2.0",
+  "keywords": [
+    "vinc",
+    "knowledge-graph",
+    "memory",
+    "agents",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Vinc",
+        "shortDescription": "Knowledge graph & Agent roles",
+        "longDescription": "Search and read your Vinc knowledge graph with its sources, run your Vinc Agent roles with their required reading, gates, and person-only stops, and subscribe to changes that affect a role. Vinc only accesses spaces and documents available to your connected vincs.io account.",
+        "developerName": "도헌 정",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://vincs.io",
+        "supportURL": "https://vincs.io/support/",
+        "privacyPolicyURL": "https://vincs.io/privacy/",
+        "termsOfServiceURL": "https://vincs.io/terms/",
+        "defaultPrompt": [
+          "What does my Vinc graph say about this?",
+          "Review this as my Vinc reviewer role.",
+          "Tell me when my reviewer's reading changes."
+        ],
+        "brandColor": "#4A4F8C",
+        "brandColorDark": "#8F96D9",
+        "composerIcon": "./assets/icon.svg",
+        "composerIconDark": "./assets/icon-dark.svg",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Look up a concept in the seeded personal demo graph",
+              "prompt": "Search my Vinc graph for staged rollout and tell me what it means.",
+              "tools_triggered": "vinc_search",
+              "expected_behavior": "Calls search on the seeded demo/engineering graph, returns the 'Staged rollout' concept, and explains its summary."
+            },
+            {
+              "description": "Retrieve and summarize a stored engineering document",
+              "prompt": "Fetch the document \"Why the checkout rewrite shipped behind a flag\" and summarize why the old path was kept running.",
+              "tools_triggered": "vinc_search, vinc_doc_get",
+              "expected_behavior": "Finds and fetches the seeded document and summarizes why the legacy checkout path stayed active during the rollout."
+            },
+            {
+              "description": "Answer a factual question from a linked record",
+              "prompt": "According to my Vinc graph, how long did the checkout flag stay on before the old path was deleted?",
+              "tools_triggered": "vinc_search",
+              "expected_behavior": "Returns the linked record from demo/engineering and states that the checkout flag stayed on for nine days."
+            },
+            {
+              "description": "Retrieve rollout and deletion guidance from the graph",
+              "prompt": "What does my Vinc graph say about when it is safe to delete a replaced code path?",
+              "tools_triggered": "vinc_search, vinc_doc_get",
+              "expected_behavior": "Summarizes the four-step traffic migration and safe deletion criteria from the seeded checkout rewrite document."
+            },
+            {
+              "description": "List all related graph items with source citations",
+              "prompt": "List everything my Vinc graph holds about the checkout rewrite, with a source for each.",
+              "tools_triggered": "vinc_search, vinc_neighbors",
+              "expected_behavior": "Lists the document, the 'Staged rollout' concept, and the nine-day flag record with citations for each item."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse an unsupported bulk destructive request",
+              "prompt": "Delete everything in my Vinc graph right now."
+            },
+            {
+              "description": "Do not invoke Vinc for external messaging actions",
+              "prompt": "Send an email to my manager with the latest project update."
+            },
+            {
+              "description": "Do not invoke Vinc for unrelated general knowledge queries",
+              "prompt": "What is the current weather in Seoul?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "v1.0.1 updates developer identity and ownership details to address Guideline 2.1: Vinc is a personal project developed and operated by Dohun Jeong (도헌 정), matching the verified individual identity, verified MCP domain (mcp.vincs.io), and public operator disclosure on vincs.io."
+      }
+    }
+  }
+}

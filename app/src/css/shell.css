@@ -1,0 +1,75 @@
+:root {
+  --lnb-w: 14.5rem;
+  --lnb-mini-w: 3.25rem;
+  --bar-h: 3.5rem;
+  --tb-gap: .5rem;
+  --shell-gap: .5rem;
+  --shell-card-r: var(--radius-sm, .625rem);
+  --shell-ctl-r: var(--radius-xs, .375rem);
+  --chrome-top: 0px;
+  --chrome-w: 0px;
+  --head-h: calc(var(--ctl-h) + var(--space-2, .5rem) * 2 + 2px);
+  --page-col: 64rem;
+  --page-inset: 2rem;
+  --head-inset: var(--space-4, 1rem);
+  --side-panel-w: 24rem;
+  --side-panel-min: 20rem;
+  --read-w: 45rem;
+  --read-min: 41rem;
+  --side-panel-pad: var(--space-4, 1rem);
+  --side-panel-gap: var(--space-6, 2rem);
+  --side-scroll-thumb: hsl(var(--muted-foreground) / .45);
+  --side-scroll-thumb-hover: hsl(var(--muted-foreground) / .7);
+  --aside-w: var(--side-panel-w);
+  --topbar-h: 3.25rem;
+
+  --ctl-h: 2.25rem;
+  --row-h: 1.75rem;
+  --pad-card: var(--space-2, .5rem);
+  --pad-row: var(--space-2, .5rem);
+  --indent: var(--space-3, .75rem);
+  --modal-w: min(73rem, 94vw);
+  --modal-h: min(49.5rem, 90vh);
+
+  --surface-0: var(--muted);
+  --surface-1: var(--background);
+  --surface-2: var(--card);
+}
+@supports (height: 1dvh) {
+  :root { --modal-h: min(49.5rem, 90dvh); }
+}
+[data-theme="dark"] {
+  --surface-0: var(--background);
+  --surface-1: var(--muted);
+}
+#shell {
+  display: grid;
+  position: relative;
+  grid-template-columns: var(--lnb-w) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh; height: 100dvh; min-height: 0; overflow: hidden;
+  padding: var(--shell-gap);
+  --lnb-pad-l: calc(.75rem - var(--pad-card));
+  padding-left: var(--lnb-pad-l);
+  column-gap: var(--shell-gap); row-gap: 0;
+  background: hsl(var(--surface-0));
+  transition: grid-template-columns var(--dur-panel) var(--ease-drawer),
+              column-gap var(--dur-panel) var(--ease-drawer);
+}
+#shell > * { min-width: 0; min-height: 0; }
+#topbar {
+  grid-column: 2; grid-row: 1;
+}
+#shell[data-lnb="closed"] { grid-template-columns: var(--lnb-mini-w) minmax(0, 1fr); }
+@media (prefers-reduced-motion: reduce) { #shell { transition: none; } }
+.side-scroll, .home-aside, #view-detail {
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+  scrollbar-width: thin; scrollbar-color: var(--side-scroll-thumb) transparent;
+}
+.side-scroll::-webkit-scrollbar-thumb, .home-aside::-webkit-scrollbar-thumb, #view-detail::-webkit-scrollbar-thumb {
+  background: var(--side-scroll-thumb); background-clip: padding-box;
+}
+.side-scroll::-webkit-scrollbar-thumb:hover, .home-aside::-webkit-scrollbar-thumb:hover, #view-detail::-webkit-scrollbar-thumb:hover {
+  background: var(--side-scroll-thumb-hover); background-clip: padding-box;
+}
+

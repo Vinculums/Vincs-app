@@ -1,0 +1,28 @@
+{
+  "vocabulary_pack": 1,
+  "name": "korean-copy",
+  "description": "Korean copy rules for the rendered_copy gate, the english_value action and the language decision words.",
+  "vocabulary": {
+    "actions": {
+      "english_value": "en\\.json|english (?:key|value|string)|영어 값|영문값|영어 파일"
+    },
+    "decision_words": {
+      "enable_korean": [
+        "language setting",
+        "language on",
+        "언어"
+      ]
+    },
+    "copy_rules": {
+      "variable_particle": "\\{[^}]+\\}(?:을|를|이|가|은|는|에서|에게|에|으로|로|와|과|의|도|만|이나|나)(?![(（])",
+      "em_dash": "—",
+      "second_person": "당신|귀하|회원님|여러분",
+      "object_honorific": "되셨|드리|드립|드릴|드려|께서",
+      "english_value": {
+        "key": "^en\\.",
+        "value": "^(?![\\s\\S]*[가-힣])[\\s\\S]*[A-Za-z]{2,} [A-Za-z]{2,}",
+        "quoted": false
+      }
+    }
+  }
+}

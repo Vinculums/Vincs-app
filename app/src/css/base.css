@@ -1,0 +1,106 @@
+@font-face {
+  font-family: 'Pretendard';
+  src: url("../fonts/Pretendard-Regular.woff2") format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url("../fonts/Pretendard-Medium.woff2") format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url("../fonts/Pretendard-SemiBold.woff2") format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url("../fonts/Pretendard-Bold.woff2") format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--side-scroll-thumb, hsl(var(--muted-foreground) / .45)) transparent; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--side-scroll-thumb, hsl(var(--muted-foreground) / .45)); border-radius: 999px;
+  border: 2px solid transparent; background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--side-scroll-thumb-hover, hsl(var(--muted-foreground) / .7)); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+[hidden] { display: none !important; }
+input[type="range"], input[type="checkbox"], input[type="radio"], progress {
+  accent-color: hsl(var(--ring));
+}
+
+select {
+  color-scheme: light;
+  font: inherit;
+  padding: .62rem .7rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-sm, .625rem);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+select:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+[data-theme="dark"] select { color-scheme: dark; }
+
+select, ::picker(select) { appearance: base-select; }
+select::picker-icon {
+  content: ""; flex: none; margin-left: auto; width: .42em; height: .42em;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  opacity: .7;
+  transform: translateY(-.12em) rotate(45deg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+select:open::picker-icon { transform: translateY(.12em) rotate(225deg); }
+::picker(select) {
+  position-try-order: normal; max-height: 60vh;
+  margin: .3rem 0 0; padding: .3rem; min-width: anchor-size(width);
+  border: 1px solid hsl(var(--border)); border-radius: var(--radius);
+  background: hsl(var(--card)); color: hsl(var(--foreground));
+  box-shadow: var(--shadow-elev-2, none);
+}
+option {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .48rem .7rem; border-radius: .5rem;
+  font: inherit; cursor: pointer;
+}
+option:hover, option:focus-visible { background: hsl(var(--muted-foreground) / .1); outline: none; }
+option:checked { font-weight: 600; }
+option::checkmark { order: 1; margin-left: auto; content: "✓"; font-family: var(--font-mono); color: hsl(var(--point-text)); }
+@media (prefers-reduced-motion: no-preference) {
+  ::picker(select) {
+    opacity: 1; transform: translateY(0);
+    transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out),
+      overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete;
+  }
+  ::picker(select):not(:popover-open) { opacity: 0; transform: translateY(-.25rem); }
+  @starting-style { ::picker(select):popover-open { opacity: 0; transform: translateY(-.25rem); } }
+}
+
+:root {
+  --glass-bg: hsl(var(--card) / .58);
+  --glass-blur: blur(14px) saturate(1.15);
+  --glass-edge: inset 0 1px 0 hsl(0 0% 100% / .35);
+  --fs-0: var(--fs-sm);
+  --fs-1: var(--fs-base);
+  --lh: var(--lh-normal);
+  --icon-size: 18px;
+  --shadow-2: var(--shadow-elev-2);
+  --shadow-3: var(--shadow-elev-3);
+}
+html, body { height: 100%; margin: 0; }
+body {
+  background: hsl(var(--background));
+  background-attachment: fixed;
+  color: hsl(var(--foreground));
+  font-family: var(--font-ui, system-ui), system-ui, sans-serif;
+  font-size: var(--fs-base);
+  line-height: var(--lh, 1.5);
+}
+

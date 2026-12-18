@@ -1,0 +1,74 @@
+.lnb-top {
+  flex: 0 0 auto;
+  display: flex; align-items: center; gap: var(--space-1, .25rem);
+  padding: var(--pad-card) var(--pad-card) var(--space-2, .5rem);
+}
+.lnb-top > #tb-space { flex: 1 1 auto; }
+.lnb-top > #tb-shell-toggle { margin-left: auto; }
+.lnb-area { flex: 0 0 auto; display: flex; flex-direction: column; padding: var(--space-2, .5rem) var(--pad-card); }
+.lnb-area + .lnb-area { border-top: 1px solid hsl(var(--border) / .7); }
+.lnb-view { flex: 1 1 auto; min-height: 0; padding-left: 0; padding-right: 0; }
+.lnb-view-head { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1, .25rem); padding: 0 var(--pad-card) var(--space-2, .5rem); }
+.lnb-view-label { font-size: var(--fs-xs); color: hsl(var(--muted-foreground)); font-weight: 500; }
+.lnb-view-head > .tb-switch { display: flex; width: 100%; }
+.lnb-view-head > .tb-switch > .tb-seg { flex: 1 1 0; min-width: 0; justify-content: center; }
+.lnb-view > .lnb-body { flex: 1 1 auto; min-height: 0; }
+.lnb-home-row,
+.lnb-agents-row { width: 100%; justify-content: flex-start; }
+.lnb-home-row[aria-current="page"],
+.lnb-agents-row[aria-current="page"] { background: hsl(var(--ring) / .16); color: hsl(var(--foreground)); font-weight: 600; }
+#shell:not([data-lnb="closed"]) #lnb-topics-mini { display: none; }
+.tb-seg[data-remembered] { box-shadow: inset 0 0 0 1px hsl(var(--foreground) / .45); color: hsl(var(--foreground)); }
+.lnb-foot {
+  flex: 0 0 auto; margin-top: auto;
+  display: flex; align-items: center; gap: var(--space-1, .25rem);
+  padding: var(--space-3, .75rem) var(--pad-card) var(--pad-card);
+}
+.rail-btn {
+  position: relative; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: var(--space-2, .5rem);
+  height: var(--ctl-h); padding: 0 var(--space-3, .75rem) 0 var(--space-2, .5rem);
+  border: none; border-radius: var(--shell-ctl-r);
+  background: none; color: hsl(var(--muted-foreground)); cursor: pointer;
+  font: inherit; font-size: var(--fs-sm); white-space: nowrap;
+}
+.rail-btn svg { display: block; }
+.rail-btn:hover { background: hsl(var(--foreground) / .07); color: hsl(var(--foreground)); }
+.rail-btn:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; }
+.rail-btn[aria-pressed="true"] {
+  background: hsl(var(--foreground) / .1); color: hsl(var(--foreground)); font-weight: 600;
+}
+.rail-name { line-height: 1; }
+.rail-n {
+  font-family: var(--font-mono); font-weight: 400;
+  color: hsl(var(--muted-foreground));
+}
+#rail-settings { flex: 1 1 auto; min-width: 0; }
+#lnb {
+  grid-column: 1; grid-row: 1 / -1;
+  display: flex; flex-direction: column; overflow: hidden;
+  padding-top: 1px;
+}
+.cmp-card .cmp-side { --c-mute: hsl(var(--muted-foreground)); }
+#lnb #tb-search { background: hsl(var(--card)); border-color: hsl(var(--border)); }
+#shell[data-lnb="closed"] .lnb-top {
+  flex-direction: column; align-items: center; padding: var(--pad-card) 0 var(--space-2, .5rem);
+}
+#shell[data-lnb="closed"] .lnb-top > #tb-space,
+#shell[data-lnb="closed"] .lnb-view-label { display: none; }
+#shell[data-lnb="closed"] .lnb-top > #tb-shell-toggle { margin-left: 0; }
+#shell[data-lnb="closed"] .lnb-area { align-items: center; padding-left: 0; padding-right: 0; }
+#shell[data-lnb="closed"] .lnb-home-row,
+#shell[data-lnb="closed"] .lnb-agents-row { width: var(--ctl-h); }
+#shell[data-lnb="closed"] .lnb-view-head { flex-direction: column; padding: 0 0 var(--space-2, .5rem); }
+#shell[data-lnb="closed"] .lnb-view-head { align-items: center; }
+#shell[data-lnb="closed"] .lnb-view-head > .tb-switch { width: auto; flex-direction: column; height: auto; }
+#shell[data-lnb="closed"] .tb-seg-name { display: none; }
+#shell[data-lnb="closed"] #lnb-topics-mini { display: inline-flex; align-items: center; justify-content: center; }
+#shell[data-lnb="closed"] .lnb-head,
+#shell[data-lnb="closed"] .lnb-body { display: none; }
+#shell[data-lnb="closed"] .rail-name { display: none; }
+#shell[data-lnb="closed"] .rail-btn { width: var(--ctl-h); padding: 0; justify-content: center; }
+#shell[data-lnb="closed"] .lnb-foot { padding: var(--space-2, .5rem) 0 var(--pad-card); flex-direction: column; justify-content: center; }
+#shell[data-lnb="closed"] #rail-settings { flex: 0 0 auto; width: var(--ctl-h); }
+

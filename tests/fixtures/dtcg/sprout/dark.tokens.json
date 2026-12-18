@@ -1,0 +1,6 @@
+{ "semantic": { "$type": "color",
+  "surface":      { "$value": "{color.soil.900}" },
+  "text":         { "$value": "{color.sand.50}" },
+  "accent":       { "$value": "{color.leaf.300}" },
+  "water":        { "$value": "{color.water.500}" },
+  "moisture-low": { "$value": "{color.alert.600}" } } }

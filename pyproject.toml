@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vinc"
+version = "0.0.1"
+description = "Vinc — 독립 설치형 데이터 마이닝 데스크톱 앱 (임베디드 그래프 스토어)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "FSL-1.1-ALv2" }
+authors = [{ name = "weg-9000" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://vincs.io"
+Documentation = "https://vincs.io/docs/"
+Repository = "https://github.com/Vinculums/Vincs-app"
+Issues = "https://github.com/Vinculums/Vincs-app/issues"
+Discussions = "https://github.com/Vinculums/Vincs-app/discussions"
+
+# 데스크톱 동결 전용 — PyPI 미배포. 기본은 임베디드이고, 사용자의 Neo4j 는 `database` extra 로 연다.
+[project.optional-dependencies]
+# 임베디드 그래프 스토어 — PyPI `ladybug` = LadybugDB. 세 출하 플랫폼은 0.21.2로 고정한다.
+# 이 핀과 release.yml 의 LBUG_VER·확장 해시 목록은 같은 판이어야 한다(test_ladybug_vendor).
+# 빌드 시 정확한 버전 핀(명칭 churn 대비 §2-2). 드라이버 = ladybug 단일(v0.5.3 —
+# kuzu 제거, 테스트 기간·기존 사용자 없음 확인).
+embedded = ["ladybug==0.21.2"]        # LadybugDB (Kùzu 계보)
+embed    = ["sentence-transformers"]  # 영어 retrieval bge-base-en 768d (§8)
+# 사이드카(M4·P2) 로컬 로그인 자격 해시 — argon2id(설계 §3-1). HTTP 서버 자체는
+# stdlib(http.server). 이 extra 없이도 코어·조회·서버 기동은 동작하며, 온보딩·
+# 패스프레이즈 검증만 불가하다(F5: 키 없이 기동).
+server   = ["argon2-cffi"]    # argon2id 자격 해시(로컬 로그인 F4)
+# PDF 원문 적재(D45 입력 어댑터, api/textextract). **코어는 여전히 무의존**이며
+# 이것도 extra 다 — 없으면 PDF 만 executed=False 로 강등되고 텍스트 경로는 그대로
+# 동작한다. ⚠ 선언 지점이 여기 하나가 아니다: release.yml(동결 빌드 pip 목록)·
+# ci.yml·Dockerfile.hub·packaging/sidecar.spec(collect_all) 을 함께 봐야 한다 —
+# 한 곳만 빠지면 "빌드는 초록, 런타임은 사망"(v0.5.1 회귀)이 그대로 재현된다.
+pdf      = ["pypdf"]          # PDF → 텍스트(순수 파이썬, 오프라인·키 0)
+# 사용자가 운영하는 Neo4j 를 저장 위치로(store/neo4j_backend.py, Apache-2.0). 이것도 extra 다 — 없으면
+# 데이터베이스 위치만 "드라이버가 없다"는 사유로 열리지 않는다. 핀은 release.yml 과 같은 판이다.
+database = ["neo4j==6.4.1"]
+
+[tool.setuptools]
+py-modules = []

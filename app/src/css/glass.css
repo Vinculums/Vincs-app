@@ -1,0 +1,24 @@
+@supports (backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .palette-card, #view-detail, .tip, .float-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-edge), var(--shadow-elev-3, 0 10px 34px hsl(var(--foreground) / .14));
+    }
+    .palette-card, .tip, .float-card {
+      border: 1px solid hsl(var(--border) / .6);
+    }
+  }
+}
+
+.tip {
+  position: fixed; top: 0; left: 0; z-index: 60;
+  max-width: 22rem; padding: .3rem .5rem;
+  border: 1px solid hsl(var(--border)); border-radius: var(--radius);
+  background: hsl(var(--card)); color: hsl(var(--foreground));
+  font-size: var(--fs-sm); line-height: 1.35; white-space: pre-wrap;
+  box-shadow: var(--shadow-elev-3, 0 10px 34px hsl(var(--foreground) / .14));
+}
+.tip[hidden] { display: none; }
+

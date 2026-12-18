@@ -1,0 +1,300 @@
+{
+ "named_keys": [
+  "note",
+  "summary",
+  "one_liner",
+  "description",
+  "desc",
+  "finding",
+  "lesson",
+  "rationale",
+  "why",
+  "ruling",
+  "detail",
+  "evidence"
+ ],
+ "cases": [
+  {
+   "name": "a hash value is refused",
+   "props": {
+    "sealed_sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a short hash in a named key is refused",
+   "props": {
+    "evidence": "a3f9c21"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a path value is refused",
+   "props": {
+    "subject_path": "Vinc:api/query.py"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a path list in a named key is refused",
+   "props": {
+    "evidence": "api/query.py:3420, store/lexical.py"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a url is refused",
+   "props": {
+    "link": "https://github.com/Vinculums/Vinc/pull/157"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "an encoder spec is refused",
+   "props": {
+    "encoder": "intfloat/multilingual-e5-base int8 onnx, batch 16"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "an encoder spec under a plain key is refused",
+   "props": {
+    "setup": "intfloat/multilingual-e5-base int8 onnx, batch 16"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a run id is refused",
+   "props": {
+    "run_id": "run-2026-10-25-01"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a named key comes before a longer sentence",
+   "props": {
+    "zz": "a much longer sentence than the short note we keep",
+    "note": "the short note"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "the short note",
+   "src": "props",
+   "key": "note"
+  },
+  {
+   "name": "named keys follow their order",
+   "props": {
+    "evidence": "the evidence is a measured run",
+    "note": "the note says why"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "the note says why",
+   "src": "props",
+   "key": "note"
+  },
+  {
+   "name": "summary comes before rationale",
+   "props": {
+    "rationale": "because the old rule was measured wrong",
+    "summary": "one rule for every body"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "one rule for every body",
+   "src": "props",
+   "key": "summary"
+  },
+  {
+   "name": "a non sentence named key falls through to the next named key",
+   "props": {
+    "note": "api/query.py:3420",
+    "lesson": "Read the log before touching files."
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "Read the log before touching files.",
+   "src": "props",
+   "key": "lesson"
+  },
+  {
+   "name": "the fallback takes the longest sentence",
+   "props": {
+    "a": "a sentence of five words",
+    "b": "this one is the longest sentence here",
+    "c": "short words only"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "this one is the longest sentence here",
+   "src": "props",
+   "key": "b"
+  },
+  {
+   "name": "equal length ties go to the key name",
+   "props": {
+    "zz": "same length words here",
+    "aa": "same length texts here"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "same length texts here",
+   "src": "props",
+   "key": "aa"
+  },
+  {
+   "name": "the fallback needs three words",
+   "props": {
+    "zz": "two words"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a Korean sentence is a sentence",
+   "props": {
+    "발견": "허브 스토어가 104초 만에 바이그램 색인으로 옮겨졌다"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "허브 스토어가 104초 만에 바이그램 색인으로 옮겨졌다",
+   "src": "props",
+   "key": "발견"
+  },
+  {
+   "name": "a two word Korean note is a body",
+   "props": {
+    "note": "카드 본문"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "카드 본문",
+   "src": "props",
+   "key": "note"
+  },
+  {
+   "name": "non string values are skipped",
+   "props": {
+    "note": [
+     "a list of words here"
+    ],
+    "count": 3,
+    "meta": {
+     "why": "nested is not read"
+    }
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "bodies are trimmed",
+   "props": {
+    "note": "  spaced note text  "
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "spaced note text",
+   "src": "props",
+   "key": "note"
+  },
+  {
+   "name": "the title is trimmed",
+   "props": {},
+   "title": "  The hub store moved to the bigram index  ",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "nothing gives none",
+   "props": {
+    "sha": "deadbeefcafe"
+   },
+   "title": "",
+   "text": "",
+   "src": "none",
+   "key": ""
+  },
+  {
+   "name": "no props gives the title",
+   "props": null,
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a reference key is refused even when its value reads like words",
+   "props": {
+    "measured_ref": "origin/main (also live at mcp.vincs.io)"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a command key is refused",
+   "props": {
+    "command": "npx mcp remote then open the hosted server"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "The hub store moved to the bigram index",
+   "src": "title",
+   "key": ""
+  },
+  {
+   "name": "a reference key does not hide a sentence under another key",
+   "props": {
+    "superseded_paths": "the old files under the design folder were removed",
+    "observation": "the gate holds nothing that main lacks"
+   },
+   "title": "The hub store moved to the bigram index",
+   "text": "the gate holds nothing that main lacks",
+   "src": "props",
+   "key": "observation"
+  }
+ ],
+ "reference_key_tails": [
+  "ref",
+  "refs",
+  "path",
+  "paths",
+  "url",
+  "urls",
+  "uri",
+  "sha",
+  "sha256",
+  "hash",
+  "digest",
+  "id",
+  "ids",
+  "commit",
+  "command",
+  "cmd",
+  "encoder",
+  "model",
+  "file",
+  "files"
+ ]
+}

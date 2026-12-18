@@ -1,0 +1,89 @@
+.bbar { display: none; }
+@media (max-width: 900px) {
+  #shell, #shell[data-lnb="closed"], #shell[data-lnb="open"] {
+    grid-template-columns: 0 minmax(0, 1fr); column-gap: 0;
+    padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+  }
+  #lnb {
+    position: fixed; z-index: 70; top: var(--shell-gap); left: var(--shell-gap);
+    bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + var(--shell-gap));
+    width: var(--lnb-w); padding-top: 0;
+    background: hsl(var(--surface-2));
+    border: 1px solid hsl(var(--border)); border-radius: var(--shell-card-r);
+    box-shadow: var(--shadow-elev-3), 0 0 0 100vmax hsl(var(--background) / .35);
+    visibility: hidden; transform: translateX(calc(-100% - var(--shell-gap) * 2));
+    transition: transform var(--dur-panel) var(--ease-drawer), visibility 0s linear var(--dur-panel);
+  }
+  [data-skin="web"] #lnb { left: var(--site-gutter); }
+  #shell[data-lnb="open"] #lnb { visibility: visible; transform: none; transition: transform var(--dur-panel) var(--ease-drawer); }
+  #shell #lnb-topics-mini { display: none; }
+  #tb-kbd, .tb-mode-label, .tb-caret { display: none; }
+  #tb-results { left: calc(var(--page-inset) * -1); right: calc(var(--page-inset) * -1); max-height: calc(100dvh - var(--bar-h) - 6rem); }
+  #shell[data-surface="view"] #tb-results { left: calc(var(--head-inset) * -1); right: calc(var(--head-inset) * -1); }
+
+  .bbar {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-2, .5rem);
+    position: fixed; z-index: 65; left: 0; right: 0; bottom: 0;
+    height: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0 var(--page-inset) env(safe-area-inset-bottom, 0px);
+    background: hsl(var(--surface-2)); border-top: 1px solid hsl(var(--border));
+    border-radius: var(--shell-card-r) var(--shell-card-r) 0 0;
+  }
+  .bb-btn {
+    flex: 1 1 0; min-width: 0; height: calc(var(--bar-h) - var(--space-2, .5rem));
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+    font: inherit; font-size: var(--fs-2xs); color: hsl(var(--muted-foreground));
+    background: none; border: none; border-radius: var(--radius-sm, .625rem); cursor: pointer;
+  }
+  .bb-btn:hover, .bb-btn[aria-expanded="true"] { color: hsl(var(--foreground)); background: hsl(var(--foreground) / .07); }
+  .bb-btn[aria-current="page"] { color: hsl(var(--foreground)); background: hsl(var(--ring) / .16); font-weight: 600; }
+  .bb-btn:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: -2px; }
+  .bb-switch { flex: 0 0 auto; display: flex; }
+  .bb-switch .tb-seg-name { display: none; }
+
+  #view-metrics {
+    gap: var(--space-2, .5rem); font-size: var(--fs-xs);
+    min-width: 0; overflow-x: auto; scrollbar-width: none;
+  }
+  #view-metrics::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 600px) {
+  #view-chrome { bottom: calc(var(--space-3, .75rem) + var(--ctl-h) + .25rem); background: none; }
+}
+
+@media (max-width: 600px) {
+  .home-rmeta { display: none; }
+  .tb-row { grid-template-columns: 1.2rem minmax(0, 1fr); }
+  .tb-rmeta { grid-column: 2; }
+
+  #lnb { width: calc(100vw - var(--shell-gap) * 2); }
+  [data-skin="web"] #lnb { width: calc(100vw - var(--site-gutter) * 2); }
+
+}
+
+.opt-sec {
+  margin: .55rem 0 0; padding: .5rem .6rem .65rem;
+  background: hsl(var(--muted) / .38);
+  border: 1px solid hsl(var(--border) / .45);
+  border-radius: var(--radius-sm, .625rem);
+}
+.opt-sec-title {
+  margin: 0 0 .15rem; font-size: var(--fs-2xs); font-weight: 700;
+  letter-spacing: .075em; text-transform: uppercase;
+  color: hsl(var(--caption-foreground));
+}
+.opt-sec > :nth-child(2) { margin-top: .1rem; }
+
+.lg-tabs { display: flex; gap: .15rem; flex-wrap: wrap; margin: 0 0 .2rem; }
+.lg-tab {
+  font: inherit; border: none; background: none; cursor: pointer;
+  padding: .4rem .7rem; border-radius: .5rem; color: hsl(var(--muted-foreground));
+}
+.lg-tab:hover { background: hsl(var(--muted-foreground) / .1); color: hsl(var(--foreground)); }
+.lg-tab.active { background: hsl(var(--ring) / .14); color: hsl(var(--foreground)); font-weight: 600; }
+
+@media (max-width: 900px) {
+  #topbar { padding-left: var(--page-inset); padding-right: var(--page-inset); }
+  #shell[data-surface="view"] #topbar { padding-left: var(--head-inset); padding-right: var(--head-inset); }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "vincpack",
+  "label": "Vinc pack",
+  "delivery": {
+    "kind": "bundle",
+    "format": "vincpack"
+  },
+  "fields": {
+    "model": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "effort": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format vincpack",
+      "verified": null
+    }
+  }
+}

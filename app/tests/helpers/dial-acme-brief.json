@@ -1,0 +1,78 @@
+{
+  "entity": "org:acme",
+  "as_of": {
+    "2026-12-10": {
+      "types": [
+        "concept:type.customer"
+      ],
+      "decisions": [
+        {
+          "id": "decision:customer-terms",
+          "via": "concept:type.customer",
+          "rule": "invoice.terms",
+          "inherited": false
+        }
+      ],
+      "overridden": [
+        {
+          "id": "decision:party-terms",
+          "via": "concept:type.party",
+          "rule": "invoice.terms",
+          "by": [
+            "decision:customer-terms"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "rule": "invoice.currency",
+          "reason": "same_entity",
+          "sides": [
+            {
+              "id": "decision:acme-dollars",
+              "via": "org:acme",
+              "rule": "invoice.currency"
+            },
+            {
+              "id": "decision:acme-pounds",
+              "via": "org:acme",
+              "rule": "invoice.currency"
+            }
+          ]
+        }
+      ],
+      "possible_conflicts": []
+    },
+    "2026-12-01": {
+      "types": [
+        "concept:type.customer"
+      ],
+      "decisions": [
+        {
+          "id": "decision:acme-pounds",
+          "via": "org:acme",
+          "rule": "invoice.currency",
+          "inherited": false
+        },
+        {
+          "id": "decision:customer-terms",
+          "via": "concept:type.customer",
+          "rule": "invoice.terms",
+          "inherited": false
+        }
+      ],
+      "overridden": [
+        {
+          "id": "decision:party-terms",
+          "via": "concept:type.party",
+          "rule": "invoice.terms",
+          "by": [
+            "decision:customer-terms"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "possible_conflicts": []
+    }
+  }
+}

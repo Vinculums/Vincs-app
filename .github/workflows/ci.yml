@@ -113,6 +113,16 @@ jobs:
       - name: Install
         working-directory: app
         run: npm ci --no-audit --no-fund
+      - name: Resolve Playwright version
+        working-directory: app
+        run: echo "PLAYWRIGHT_VERSION=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_ENV"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-headless-shell
+      - name: Install Chromium (headless shell)
+        working-directory: app
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Typecheck and standalone node tests
         working-directory: app
         run: |

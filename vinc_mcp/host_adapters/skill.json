@@ -1,0 +1,132 @@
+{
+  "id": "skill",
+  "label": "Tools that read skills",
+  "delivery": {
+    "kind": "file",
+    "format": "skill",
+    "file": "SKILL.md"
+  },
+  "fields": {
+    "model": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "effort": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": {
+        "fs.read": [
+          "read"
+        ],
+        "fs.write": [
+          "write",
+          "edit",
+          "apply_patch"
+        ],
+        "shell.exec": [
+          "exec",
+          "process",
+          "code_execution"
+        ]
+      },
+      "state": "text_only",
+      "source": "OpenClaw tools.deny names, as vinc role export --format skill writes them",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": [
+        "vinc",
+        "claude_ai_Vinc"
+      ],
+      "state": "text_only",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format skill",
+      "verified": null
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format skill",
+      "verified": null
+    }
+  },
+  "fragments": [
+    {
+      "title": "OpenClaw",
+      "file": "~/.openclaw/openclaw.json",
+      "note": "Merge into `{file}`. A deny wins over an allow.",
+      "deny": {
+        "form": "json",
+        "path": [
+          "tools",
+          "deny"
+        ]
+      }
+    },
+    {
+      "title": "Hermes",
+      "file": "~/.hermes/config.yaml",
+      "note": "Under each server in `{root}` in `{file}`. Hermes's own file and shell tools are not in the maps, so for those the role's text is all there is.",
+      "deny": {
+        "form": "yaml_per_server",
+        "root": "mcp_servers",
+        "path": [
+          "tools",
+          "exclude"
+        ]
+      }
+    }
+  ]
+}

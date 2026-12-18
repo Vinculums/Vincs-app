@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "id": "c1",
+      "type": "Concept",
+      "title": "Hybrid Search",
+      "topic": "rag/search",
+      "props": {
+        "rank": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "d1",
+      "type": "Decision",
+      "title": "Use hybrid search",
+      "date": "2026-11-01",
+      "props": {
+        "choice": "hybrid"
+      }
+    },
+    {
+      "id": "e1",
+      "type": "Episode",
+      "title": "Bench run 1",
+      "date": "2026-11-02",
+      "props": {
+        "summary": "Ran eval",
+        "latency_ms": 42.5
+      }
+    },
+    {
+      "id": "t1",
+      "type": "Widget",
+      "title": "Alpha Widget",
+      "props": {
+        "count": 7
+      }
+    }
+  ],
+  "links": [
+    {
+      "source": "d1",
+      "target": "c1",
+      "type": "about",
+      "props": {}
+    },
+    {
+      "source": "e1",
+      "target": "c1",
+      "type": "about",
+      "props": {}
+    },
+    {
+      "source": "t1",
+      "target": "c1",
+      "type": "uses",
+      "props": {
+        "weight": 0.9
+      }
+    }
+  ]
+}

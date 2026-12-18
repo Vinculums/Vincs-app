@@ -1,0 +1,12 @@
+{
+  "role": "concept:agent-checker",
+  "source": "Authenticated role cards, 2026-10-04; the graph view had removed edge evidence. Rebuilt 2026-11-04 for the two-agent roster (decision:job-title-roles-retired-from-the-roster-2026-11-04): the Checker has one directed edge, its return route to the Maker.",
+  "edges": [
+    {
+      "from": "concept:agent-checker",
+      "to": "concept:agent-maker",
+      "type": "RETURNS_TO",
+      "evidence": "Failures return to the Maker that produced the work; the Checker never edits."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "grokbot",
+  "label": "Grok Bot",
+  "delivery": {
+    "kind": "paste",
+    "format": "grokbot"
+  },
+  "fields": {
+    "model": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "owner facts on Grok Bot (2026-12-06): an agent is profile, memory, skills, routines and connectors; no model field, so the rung is a sentence in the profile description",
+      "verified": "2026-12-06"
+    },
+    "effort": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "owner facts on Grok Bot (2026-12-06): an agent is profile, memory, skills, routines and connectors; no effort field, so effort is not set",
+      "verified": "2026-12-06"
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "owner facts on Grok Bot (2026-12-06): an agent is profile, memory, skills, routines and connectors; no turn or call limit field, so the budget is a sentence in the profile description",
+      "verified": "2026-12-06"
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "owner facts on Grok Bot (2026-12-06): there is no per-agent tool-off setting; never and person_only rules are advisory text",
+      "verified": "2026-12-06"
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "owner facts on Grok Bot (2026-12-06): there is no per-agent tool-off setting for built-in tools",
+      "verified": "2026-12-06"
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "owner facts on Grok Bot (2026-12-06): a custom connector is added by asking in Grok Bot chat and signing in with OAuth on the card that appears; the export names it vinc",
+      "verified": "2026-12-06"
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "owner facts on Grok Bot (2026-12-06): the connector name the person gave Vinc in Grok Bot chat; the export names it vinc",
+      "verified": "2026-12-06"
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "owner facts on Grok Bot (2026-12-06): an agent is profile, memory, skills, routines and connectors; no isolation field",
+      "verified": "2026-12-06"
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "owner facts on Grok Bot (2026-12-06): outgoing mail and messages need a person's approval by default; every other rule is advisory text",
+      "verified": "2026-12-06"
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "owner facts on Grok Bot (2026-12-06): an agent is profile, memory, skills, routines and connectors; no hook field",
+      "verified": "2026-12-06"
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "owner facts on Grok Bot (2026-12-06): routines can be created after install by telling the agent the schedule; delegation is advisory text",
+      "verified": "2026-12-06"
+    }
+  }
+}

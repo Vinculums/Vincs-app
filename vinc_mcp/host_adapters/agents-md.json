@@ -1,0 +1,88 @@
+{
+  "id": "agents-md",
+  "label": "Tools that read AGENTS.md",
+  "delivery": {
+    "kind": "section",
+    "format": "agents-md",
+    "file": "AGENTS.md"
+  },
+  "fields": {
+    "model": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "effort": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md",
+      "verified": null
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "claude-code",
+  "label": "Claude Code",
+  "delivery": {
+    "kind": "file",
+    "format": "claude",
+    "file": "{name}.md",
+    "scope_hint": ".claude/agents"
+  },
+  "fields": {
+    "model": {
+      "key": "model",
+      "map": {
+        "strongest": "fable",
+        "strong": "opus",
+        "fast": "sonnet",
+        "cheapest": "haiku"
+      },
+      "state": "enforced",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "verified": "2026-11-29"
+    },
+    "effort": {
+      "key": "effort",
+      "map": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
+      },
+      "state": "enforced",
+      "source": "record:claude-code-agent-front-matter-effort-key-measured: claude 2.1.333 run 2026-12-02 read effort from .claude/agents/<name>.md front matter; valid values low, medium, high, xhigh, max or an integer; an invalid value is logged and ignored",
+      "verified": "2026-12-02",
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    "limits": {
+      "key": null,
+      "map": {
+        "model_calls": "maxTurns"
+      },
+      "state": "enforced",
+      "source": "run 2026-11-29: claude -p main session spawning subagent turnprobe with maxTurns 2 stopped at its 2-turn limit; not applied with --agent as main session",
+      "verified": "2026-11-29"
+    },
+    "tools_deny": {
+      "key": "disallowedTools",
+      "map": null,
+      "state": "enforced",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "verified": "2026-11-29"
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": {
+        "fs.read": [
+          "Read",
+          "Glob",
+          "Grep"
+        ],
+        "fs.write": [
+          "Write",
+          "Edit",
+          "NotebookEdit"
+        ],
+        "shell.exec": [
+          "Bash"
+        ],
+        "agent.delegate": [
+          "Agent"
+        ]
+      },
+      "state": "enforced",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "verified": "2026-11-29"
+    },
+    "mcp_name": {
+      "key": null,
+      "map": "mcp__{server}__{tool}",
+      "state": "enforced",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "verified": "2026-11-29"
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": [
+        "vinc",
+        "claude_ai_Vinc"
+      ],
+      "state": "enforced",
+      "source": "vinc_mcp/host_adapters/claude-code.json",
+      "verified": "2026-11-29"
+    },
+    "isolation": {
+      "key": "isolation",
+      "map": {
+        "separate_copy": "worktree"
+      },
+      "state": "enforced",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "verified": "2026-11-29"
+    },
+    "approval": {
+      "key": "disallowedTools",
+      "map": {
+        "ask_first": "close_tool"
+      },
+      "state": "enforced",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "verified": "2026-11-29"
+    },
+    "hooks": {
+      "key": "hooks",
+      "map": {
+        "builtin_defaults": false,
+        "handback": false
+      },
+      "state": "enforced",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "verified": "2026-11-29"
+    },
+    "delegate": {
+      "key": "tools",
+      "map": {
+        "agent.delegate": "Agent"
+      },
+      "state": "enforced",
+      "source": "https://code.claude.com/docs/en/sub-agents",
+      "verified": "2026-11-29"
+    }
+  }
+}

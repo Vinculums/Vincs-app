@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vincs"
+version = "0.1.11"
+description = "Vinc Python SDK, framework integrations and terminal CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "FSL-1.1-ALv2"
+authors = [{ name = "Vinculums" }]
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3", "pypdf>=5"]
+
+[project.optional-dependencies]
+# 어댑터 엑스트라는 vinc.integrations 아래 모듈과 이름이 같고(- 는 _), all 이 그것을 모두 담는다.
+# 어댑터 없는 빈 엑스트라는 두지 않는다. 비어도 되는 것은 호스트가 진입점으로 자기 환경에 싣는
+# 어댑터(hermes)뿐이다: 그 호스트가 곧 프레임워크다. tests/test_install.py 가 지키고, 새 어댑터를
+# 들이는 순서는 README 의 "Adding an adapter" 에 있다.
+langgraph = ["langgraph>=1.0", "langchain-core>=1.0", "langchain>=1.0"]
+agent-framework = ["agent-framework-core>=1.8.1", "opentelemetry-api<1.46"]
+# crewai 는 3.14 를 지원하지 않는다. 표지를 달아 3.14 에서도 all 이 나머지를 깔게 한다.
+crewai = ["crewai>=1.15.3; python_version < '3.14'"]
+hermes = []
+all = ["vincs[langgraph,agent-framework,crewai,hermes]"]
+test = ["pytest>=8", "anyio>=4"]
+
+[project.scripts]
+vinc = "vinc.cli:main"
+
+[project.entry-points."hermes_agent.memory_providers"]
+vinc = "vinc.integrations.hermes:register"
+
+[project.urls]
+Homepage = "https://vincs.io"
+Documentation = "https://vincs.io/docs/"
+Repository = "https://github.com/Vinculums/Vincs-app"
+Issues = "https://github.com/Vinculums/Vincs-app/issues"
+Discussions = "https://github.com/Vinculums/Vincs-app/discussions"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vinc"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "pyproject.toml", "README.md", "hatch_build.py", "tests"]
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

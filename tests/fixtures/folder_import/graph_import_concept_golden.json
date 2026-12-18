@@ -1,0 +1,452 @@
+{
+ "csv_graph": {
+  "edges": [
+   {
+    "evidence": "AFFILIATED_WITH; since=2019 | MEMBER_OF; since=2021",
+    "from": "concept:golden.9a61b90acd0ed3b7",
+    "to": "concept:golden.712dd72d41c1213e",
+    "type": "relates_to"
+   },
+   {
+    "evidence": "AUTHORED; role=first",
+    "from": "concept:golden.9a61b90acd0ed3b7",
+    "to": "concept:golden.aa7d136f90729f1f",
+    "type": "relates_to"
+   },
+   {
+    "confidence": 0.75,
+    "evidence": "EXTENDS; weight=0.75",
+    "from": "concept:golden.405900f71c77ca2c",
+    "to": "concept:golden.aa7d136f90729f1f",
+    "type": "derives_from"
+   },
+   {
+    "confidence": 0.5,
+    "evidence": "CITES; weight=0.5",
+    "from": "concept:golden.405900f71c77ca2c",
+    "to": "concept:golden.aa7d136f90729f1f",
+    "type": "relates_to"
+   }
+  ],
+  "mapping": {
+   "format": "csv_graph",
+   "namespace": "golden",
+   "relations": {
+    "AFFILIATED_WITH": {
+     "action": "relates_to",
+     "reverse": false
+    },
+    "AUTHORED": {
+     "action": "relates_to",
+     "reverse": false
+    },
+    "CITES": {
+     "action": "relates_to",
+     "reverse": false
+    },
+    "EXTENDS": {
+     "action": "derives_from",
+     "reverse": false
+    },
+    "MEMBER_OF": {
+     "action": "relates_to",
+     "reverse": false
+    }
+   },
+   "types": {
+    "Organization": {
+     "date": null,
+     "props": [
+      "org_type"
+     ],
+     "source_type_prop": true,
+     "target": "concept",
+     "title": "name",
+     "topic": null
+    },
+    "Paper": {
+     "date": null,
+     "props": [],
+     "source_type_prop": true,
+     "target": "concept",
+     "title": "name",
+     "topic": null
+    },
+    "Person": {
+     "date": null,
+     "props": [
+      "h_index",
+      "score",
+      "active",
+      "aliases"
+     ],
+     "source_type_prop": true,
+     "target": "concept",
+     "title": "name",
+     "topic": null
+    }
+   },
+   "version": 1
+  },
+  "nodes": [
+   {
+    "id": "concept:golden.9a61b90acd0ed3b7",
+    "props": {
+     "active": true,
+     "aliases": [
+      "AS",
+      "Ana"
+     ],
+     "h_index": 44,
+     "score": 0.85,
+     "source_type": "Person"
+    },
+    "tags": [
+     "Reviewer"
+    ],
+    "title": "Ana Souza",
+    "type": "concept"
+   },
+   {
+    "id": "concept:golden.07ce1172e05af590",
+    "props": {
+     "active": false,
+     "h_index": 14,
+     "score": 0.4,
+     "source_type": "Person"
+    },
+    "title": "Ben Okafor",
+    "type": "concept"
+   },
+   {
+    "id": "concept:golden.712dd72d41c1213e",
+    "props": {
+     "org_type": "university",
+     "source_type": "Organization"
+    },
+    "title": "KAIST",
+    "type": "concept"
+   },
+   {
+    "id": "concept:golden.aa7d136f90729f1f",
+    "props": {
+     "source_type": "Paper"
+    },
+    "title": "Graph Survey",
+    "type": "concept"
+   },
+   {
+    "id": "concept:golden.405900f71c77ca2c",
+    "props": {
+     "source_type": "Paper"
+    },
+    "title": "Graph Followup",
+    "type": "concept"
+   }
+  ],
+  "refused_edges": []
+ },
+ "json_nodelink": {
+  "edges": [
+   {
+    "evidence": "about",
+    "from": "decision:golden.44aa404887ce4171",
+    "to": "concept:golden.ad8d100ea346acd1",
+    "type": "about"
+   },
+   {
+    "evidence": "about",
+    "from": "episode:golden.f570f8ede40d8cc5",
+    "to": "concept:golden.ad8d100ea346acd1",
+    "type": "about"
+   },
+   {
+    "confidence": 0.9,
+    "evidence": "uses; weight=0.9",
+    "from": "concept:golden.e540609c1094ceb0",
+    "to": "concept:golden.ad8d100ea346acd1",
+    "type": "relates_to"
+   }
+  ],
+  "mapping": {
+   "format": "json_nodelink",
+   "namespace": "golden",
+   "relations": {
+    "about": {
+     "action": "about",
+     "reverse": false
+    },
+    "uses": {
+     "action": "relates_to",
+     "reverse": false
+    }
+   },
+   "types": {
+    "Concept": {
+     "date": null,
+     "props": [
+      "rank",
+      "active"
+     ],
+     "target": "concept",
+     "title": null,
+     "topic": null
+    },
+    "Decision": {
+     "date": null,
+     "props": [
+      "choice"
+     ],
+     "target": "decision",
+     "title": null,
+     "topic": null
+    },
+    "Episode": {
+     "date": null,
+     "props": [
+      "summary",
+      "latency_ms"
+     ],
+     "target": "episode",
+     "title": null,
+     "topic": null
+    },
+    "Widget": {
+     "date": null,
+     "props": [
+      "count"
+     ],
+     "source_type_prop": true,
+     "target": "concept",
+     "title": null,
+     "topic": null
+    }
+   },
+   "version": 1
+  },
+  "nodes": [
+   {
+    "domain": "rag/search",
+    "id": "concept:golden.ad8d100ea346acd1",
+    "props": {
+     "active": true,
+     "rank": 1
+    },
+    "title": "Hybrid Search",
+    "type": "concept"
+   },
+   {
+    "id": "decision:golden.44aa404887ce4171",
+    "props": {
+     "choice": "hybrid",
+     "valid_from": "2026-11-01"
+    },
+    "title": "Use hybrid search",
+    "type": "decision"
+   },
+   {
+    "date": "2026-11-02",
+    "id": "episode:golden.f570f8ede40d8cc5",
+    "props": {
+     "latency_ms": 42.5,
+     "summary": "Ran eval"
+    },
+    "title": "Bench run 1",
+    "type": "episode"
+   },
+   {
+    "id": "concept:golden.e540609c1094ceb0",
+    "props": {
+     "count": 7,
+     "source_type": "Widget"
+    },
+    "title": "Alpha Widget",
+    "type": "concept"
+   }
+  ],
+  "refused_edges": []
+ },
+ "notion_csv": {
+  "edges": [
+   {
+    "evidence": "Attendees",
+    "from": "concept:golden.2f3bc10e837b43a4",
+    "to": "concept:golden.c3d3ba631a7fd131",
+    "type": "relates_to"
+   },
+   {
+    "evidence": "Attendees",
+    "from": "concept:golden.2f3bc10e837b43a4",
+    "to": "concept:golden.0f5256663e09f0fa",
+    "type": "relates_to"
+   },
+   {
+    "evidence": "Project",
+    "from": "concept:golden.2f3bc10e837b43a4",
+    "to": "concept:golden.4f484480bbd8a04a",
+    "type": "relates_to"
+   },
+   {
+    "evidence": "Owner",
+    "from": "concept:golden.4f484480bbd8a04a",
+    "to": "concept:golden.c3d3ba631a7fd131",
+    "type": "relates_to"
+   },
+   {
+    "evidence": "Owner",
+    "from": "concept:golden.fe1c88f1e9db431f",
+    "to": "concept:golden.c3d3ba631a7fd131",
+    "type": "relates_to"
+   }
+  ],
+  "mapping": {
+   "format": "notion_csv",
+   "namespace": "golden",
+   "relations": {
+    "Attendees": {
+     "action": "relates_to",
+     "reverse": false
+    },
+    "Owned projects": {
+     "action": "skip",
+     "reason": "back_column_of:Projects.Owner",
+     "reverse": false
+    },
+    "Owner": {
+     "action": "relates_to",
+     "reverse": false
+    },
+    "Project": {
+     "action": "relates_to",
+     "reverse": false
+    }
+   },
+   "types": {
+    "Meetings": {
+     "date": "Date",
+     "props": [
+      "Date",
+      "Duration (min)",
+      "Summary"
+     ],
+     "source_type_prop": true,
+     "target": "concept",
+     "title": null,
+     "topic": null
+    },
+    "People": {
+     "date": "Start date",
+     "props": [
+      "Role",
+      "Skills",
+      "Start date"
+     ],
+     "source_type_prop": true,
+     "target": "concept",
+     "title": null,
+     "topic": null
+    },
+    "Projects": {
+     "date": "Start",
+     "props": [
+      "Status",
+      "Tags",
+      "Budget",
+      "Progress",
+      "Start"
+     ],
+     "source_type_prop": true,
+     "tags": "Tags",
+     "target": "concept",
+     "title": null,
+     "topic": null
+    }
+   },
+   "version": 1
+  },
+  "nodes": [
+   {
+    "content_time": "2026-06-28",
+    "id": "concept:golden.2f3bc10e837b43a4",
+    "props": {
+     "Date": "2026-06-28",
+     "Duration (min)": 45,
+     "Summary": "Agreed on scope.",
+     "source_type": "Meetings"
+    },
+    "title": "Kickoff",
+    "type": "concept"
+   },
+   {
+    "content_time": "2024-01-06",
+    "id": "concept:golden.c3d3ba631a7fd131",
+    "props": {
+     "Role": "Engineer",
+     "Skills": [
+      "Go",
+      "Python"
+     ],
+     "Start date": "2024-01-06",
+     "source_type": "People"
+    },
+    "title": "Ana Souza",
+    "type": "concept"
+   },
+   {
+    "content_time": "2022-07-17",
+    "id": "concept:golden.0f5256663e09f0fa",
+    "props": {
+     "Role": "PM",
+     "Skills": [
+      "SQL"
+     ],
+     "Start date": "2022-07-17",
+     "source_type": "People"
+    },
+    "title": "Ben Okafor",
+    "type": "concept"
+   },
+   {
+    "content_time": "2026-09-16",
+    "id": "concept:golden.4f484480bbd8a04a",
+    "props": {
+     "Budget": 5000,
+     "Progress": 0.9,
+     "Start": "2026-09-16",
+     "Status": "Done",
+     "Tags": [
+      "backend",
+      "growth"
+     ],
+     "source_type": "Projects"
+    },
+    "tags": [
+     "backend",
+     "growth"
+    ],
+    "title": "Search Revamp",
+    "type": "concept"
+   },
+   {
+    "content_time": "2026-02-26",
+    "id": "concept:golden.fe1c88f1e9db431f",
+    "props": {
+     "Budget": 25000,
+     "Progress": 0,
+     "Start": "2026-02-26",
+     "Status": "In progress",
+     "Tags": [
+      "infra"
+     ],
+     "source_type": "Projects"
+    },
+    "tags": [
+     "infra"
+    ],
+    "title": "Billing v2",
+    "type": "concept"
+   }
+  ],
+  "refused_edges": []
+ }
+}

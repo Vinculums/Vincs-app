@@ -1,0 +1,128 @@
+@prefix vinc: <https://vincs.io/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+vinc:PREREQUISITE_OF_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:PREREQUISITE_OF ;
+    sh:message "PREREQUISITE_OF: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Concept ; sh:property [ sh:path vinc:PREREQUISITE_OF ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:PREREQUISITE_OF ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Episode ; sh:property [ sh:path vinc:PREREQUISITE_OF ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Record ; sh:property [ sh:path vinc:PREREQUISITE_OF ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+    ) .
+vinc:RETURNS_TO_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:RETURNS_TO ;
+    sh:message "RETURNS_TO: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Concept ; sh:property [ sh:path vinc:RETURNS_TO ; sh:or ( [ sh:class vinc:Concept ] ) ] ]
+    ) .
+vinc:DERIVES_FROM_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:DERIVES_FROM ;
+    sh:message "DERIVES_FROM: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Concept ; sh:property [ sh:path vinc:DERIVES_FROM ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:DERIVES_FROM ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Episode ; sh:property [ sh:path vinc:DERIVES_FROM ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Record ; sh:property [ sh:path vinc:DERIVES_FROM ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+    ) .
+vinc:RELATED_TO_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:RELATED_TO ;
+    sh:message "RELATED_TO: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Concept ; sh:property [ sh:path vinc:RELATED_TO ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:RELATED_TO ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Episode ; sh:property [ sh:path vinc:RELATED_TO ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Record ; sh:property [ sh:path vinc:RELATED_TO ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+    ) .
+vinc:CROSSES_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:CROSSES ;
+    sh:message "CROSSES: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Bridge ; sh:property [ sh:path vinc:CROSSES ; sh:or ( [ sh:class vinc:Domain ] ) ] ]
+    ) .
+vinc:CONNECTS_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:CONNECTS ;
+    sh:message "CONNECTS: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Bridge ; sh:property [ sh:path vinc:CONNECTS ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] ) ] ]
+    ) .
+vinc:INHERITS_FROM_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:INHERITS_FROM ;
+    sh:message "INHERITS_FROM: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Concept ; sh:property [ sh:path vinc:INHERITS_FROM ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:INHERITS_FROM ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Episode ; sh:property [ sh:path vinc:INHERITS_FROM ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Record ; sh:property [ sh:path vinc:INHERITS_FROM ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+    ) .
+vinc:ATTACHES_TO_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:ATTACHES_TO ;
+    sh:message "ATTACHES_TO: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Record ; sh:property [ sh:path vinc:ATTACHES_TO ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] ) ] ]
+    ) .
+vinc:ABOUT_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:ABOUT ;
+    sh:message "ABOUT: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:ABOUT ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Episode ; sh:property [ sh:path vinc:ABOUT ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Episode ] [ sh:class vinc:Record ] ) ] ]
+    ) .
+vinc:TYPED_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:TYPED ;
+    sh:message "TYPED: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Concept ; sh:property [ sh:path vinc:TYPED ; sh:or ( [ sh:class vinc:Entity ] ) ] ]
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:TYPED ; sh:or ( [ sh:class vinc:Entity ] ) ] ]
+        [ sh:class vinc:Entity ; sh:property [ sh:path vinc:TYPED ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Entity ] ) ] ]
+    ) .
+vinc:SUPERSEDES_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:SUPERSEDES ;
+    sh:message "SUPERSEDES: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Concept ; sh:property [ sh:path vinc:SUPERSEDES ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:SUPERSEDES ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Record ] ) ] ]
+        [ sh:class vinc:Record ; sh:property [ sh:path vinc:SUPERSEDES ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] [ sh:class vinc:Record ] ) ] ]
+    ) .
+vinc:MENTIONS_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:MENTIONS ;
+    sh:message "MENTIONS: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Chunk ; sh:property [ sh:path vinc:MENTIONS ; sh:or ( [ sh:class vinc:Concept ] [ sh:class vinc:Decision ] ) ] ]
+    ) .
+vinc:PARENT_OF_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:PARENT_OF ;
+    sh:message "PARENT_OF: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Domain ; sh:property [ sh:path vinc:PARENT_OF ; sh:or ( [ sh:class vinc:Domain ] ) ] ]
+    ) .
+vinc:GOVERNS_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:GOVERNS ;
+    sh:message "GOVERNS: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:GOVERNS ; sh:or ( [ sh:class vinc:Path ] ) ] ]
+        [ sh:class vinc:Record ; sh:property [ sh:path vinc:GOVERNS ; sh:or ( [ sh:class vinc:Path ] ) ] ]
+    ) .
+vinc:PATH_PARENT_OF_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:PATH_PARENT_OF ;
+    sh:message "PATH_PARENT_OF: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Path ; sh:property [ sh:path vinc:PATH_PARENT_OF ; sh:or ( [ sh:class vinc:Path ] ) ] ]
+    ) .
+vinc:IN_DOMAIN_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:IN_DOMAIN ;
+    sh:message "IN_DOMAIN: endpoint pair not allowed by the schema file" ;
+    sh:or (
+        [ sh:class vinc:Concept ; sh:property [ sh:path vinc:IN_DOMAIN ; sh:or ( [ sh:class vinc:Domain ] ) ] ]
+        [ sh:class vinc:Decision ; sh:property [ sh:path vinc:IN_DOMAIN ; sh:or ( [ sh:class vinc:Domain ] ) ] ]
+        [ sh:class vinc:Entity ; sh:property [ sh:path vinc:IN_DOMAIN ; sh:or ( [ sh:class vinc:Domain ] ) ] ]
+        [ sh:class vinc:Episode ; sh:property [ sh:path vinc:IN_DOMAIN ; sh:or ( [ sh:class vinc:Domain ] ) ] ]
+        [ sh:class vinc:Record ; sh:property [ sh:path vinc:IN_DOMAIN ; sh:or ( [ sh:class vinc:Domain ] ) ] ]
+    ) .
+vinc:S8_id_shape a sh:NodeShape ;
+    sh:targetSubjectsOf vinc:id ;
+    sh:property [ sh:path vinc:id ; sh:pattern "^([^:]*:)?.{0,80}$" ;
+        sh:message "S8: the id without its kind prefix is over 80 characters" ] .

@@ -1,0 +1,1368 @@
+{
+ "version": 32,
+ "versions": {
+  "path_index": 28,
+  "node_vec_rekey": 18,
+  "episode_time_backfill": 9,
+  "domain_hierarchy": 19,
+  "validity_precision": 29,
+  "decision_validity": 30,
+  "validity_strings_drop": 31,
+  "entity_types": 32
+ },
+ "labels": {
+  "Episode": {
+   "group": "node",
+   "key": "episode_id",
+   "columns": {
+    "episode_id": "STRING",
+    "title": "STRING",
+    "date": "STRING",
+    "owner_id": "STRING",
+    "tenant_id": "STRING",
+    "domain": "STRING",
+    "workspace": "STRING",
+    "mode": "STRING",
+    "summary": "STRING",
+    "completed_items": "STRING[]",
+    "patterns": "STRING[]",
+    "source_file": "STRING",
+    "pinned": "BOOL",
+    "tags": "STRING[]",
+    "access_count": "INT64",
+    "last_access": "STRING",
+    "props": "STRING",
+    "updated_at": "STRING",
+    "rev": "INT64",
+    "sync_seq": "INT64"
+   }
+  },
+  "Concept": {
+   "group": "node",
+   "key": "concept_id",
+   "columns": {
+    "concept_id": "STRING",
+    "stem": "STRING",
+    "owner_id": "STRING",
+    "domain": "STRING",
+    "topic": "STRING",
+    "title": "STRING",
+    "one_liner": "STRING",
+    "status": "STRING",
+    "created": "STRING",
+    "tags": "STRING[]",
+    "source_file": "STRING",
+    "props": "STRING",
+    "content_time": "STRING",
+    "valid_from_date": "DATE",
+    "valid_until_date": "DATE",
+    "valid_from_prec": "STRING",
+    "valid_until_prec": "STRING",
+    "updated_at": "STRING",
+    "rev": "INT64",
+    "sync_seq": "INT64"
+   }
+  },
+  "Decision": {
+   "group": "node",
+   "key": "decision_id",
+   "columns": {
+    "decision_id": "STRING",
+    "title": "STRING",
+    "owner_id": "STRING",
+    "domain": "STRING",
+    "tags": "STRING[]",
+    "created": "STRING",
+    "props": "STRING",
+    "valid_from_date": "DATE",
+    "valid_until_date": "DATE",
+    "valid_from_prec": "STRING",
+    "valid_until_prec": "STRING",
+    "updated_at": "STRING",
+    "rev": "INT64",
+    "sync_seq": "INT64"
+   }
+  },
+  "Bridge": {
+   "group": "node",
+   "key": "bridge_id",
+   "columns": {
+    "bridge_id": "STRING",
+    "owner_id": "STRING",
+    "title": "STRING",
+    "status": "STRING",
+    "created": "STRING",
+    "source_domain": "STRING",
+    "target_domain": "STRING",
+    "source_file": "STRING",
+    "props": "STRING",
+    "updated_at": "STRING",
+    "rev": "INT64",
+    "sync_seq": "INT64"
+   }
+  },
+  "Domain": {
+   "group": "node",
+   "key": "name",
+   "columns": {
+    "name": "STRING"
+   }
+  },
+  "Record": {
+   "group": "node",
+   "key": "record_id",
+   "columns": {
+    "record_id": "STRING",
+    "title": "STRING",
+    "owner_id": "STRING",
+    "tenant_id": "STRING",
+    "domain": "STRING",
+    "tags": "STRING[]",
+    "created": "STRING",
+    "props": "STRING",
+    "content_time": "STRING",
+    "valid_from_date": "DATE",
+    "valid_until_date": "DATE",
+    "valid_from_prec": "STRING",
+    "valid_until_prec": "STRING",
+    "updated_at": "STRING",
+    "rev": "INT64",
+    "sync_seq": "INT64"
+   }
+  },
+  "Path": {
+   "group": "node",
+   "key": "key",
+   "columns": {
+    "key": "STRING",
+    "owner_id": "STRING",
+    "path": "STRING"
+   }
+  },
+  "SkillExecution": {
+   "group": "node",
+   "key": "exec_id",
+   "columns": {
+    "exec_id": "STRING",
+    "skill": "STRING",
+    "workspace": "STRING",
+    "mode": "STRING",
+    "outcome": "STRING",
+    "duration_min": "DOUBLE",
+    "date": "STRING",
+    "timestamp": "STRING"
+   }
+  },
+  "LearnerPattern": {
+   "group": "node",
+   "key": "pattern_id",
+   "columns": {
+    "pattern_id": "STRING",
+    "owner_id": "STRING",
+    "code": "STRING",
+    "name": "STRING",
+    "description": "STRING",
+    "domain": "STRING",
+    "observations": "INT64"
+   }
+  },
+  "Chunk": {
+   "group": "node",
+   "key": "chunk_id",
+   "columns": {
+    "chunk_id": "STRING",
+    "source_file": "STRING",
+    "doc_id": "STRING",
+    "section_title": "STRING",
+    "chunk_index": "INT64",
+    "layer": "STRING",
+    "char_count": "INT64",
+    "token_count": "INT64",
+    "text": "STRING",
+    "embedding": "FLOAT[{dim}]",
+    "owner_id": "STRING",
+    "char_start": "INT64",
+    "char_end": "INT64",
+    "lex": "STRING"
+   }
+  },
+  "ChunkVec": {
+   "group": "node",
+   "key": "vec_id",
+   "columns": {
+    "vec_id": "STRING",
+    "chunk_id": "STRING",
+    "doc_id": "STRING",
+    "owner_id": "STRING",
+    "seq": "INT64",
+    "embedding": "FLOAT[{dim}]",
+    "encoder_runtime": "STRING"
+   }
+  },
+  "Entity": {
+   "group": "node",
+   "key": "entity_id",
+   "columns": {
+    "entity_id": "STRING",
+    "type": "STRING",
+    "title": "STRING",
+    "owner_id": "STRING",
+    "theme_id": "STRING",
+    "tags": "STRING[]",
+    "domain": "STRING",
+    "props": "STRING",
+    "types": "STRING[]",
+    "created": "STRING",
+    "content_time": "STRING",
+    "valid_from_date": "DATE",
+    "valid_until_date": "DATE",
+    "valid_from_prec": "STRING",
+    "valid_until_prec": "STRING",
+    "updated_at": "STRING",
+    "rev": "INT64",
+    "sync_seq": "INT64"
+   }
+  },
+  "NodeVec": {
+   "group": "node",
+   "key": "vec_id",
+   "columns": {
+    "vec_id": "STRING",
+    "node_id": "STRING",
+    "kind": "STRING",
+    "owner_id": "STRING",
+    "title": "STRING",
+    "text": "STRING",
+    "model": "STRING",
+    "embedding": "FLOAT[{dim}]",
+    "encoder_runtime": "STRING",
+    "colbert": "STRING",
+    "colbert_books": "STRING",
+    "colbert_hash": "STRING"
+   }
+  },
+  "_SchemaMeta": {
+   "group": "meta",
+   "key": "key",
+   "columns": {
+    "key": "STRING",
+    "value": "STRING"
+   }
+  },
+  "_SyncMeta": {
+   "group": "meta",
+   "key": "key",
+   "columns": {
+    "key": "STRING",
+    "value": "STRING"
+   }
+  },
+  "_SyncBase": {
+   "group": "meta",
+   "key": "node_id",
+   "columns": {
+    "node_id": "STRING",
+    "label": "STRING",
+    "fields": "STRING",
+    "base_rev": "INT64",
+    "base_updated_at": "STRING"
+   }
+  },
+  "_Tombstone": {
+   "group": "meta",
+   "key": "node_id",
+   "columns": {
+    "node_id": "STRING",
+    "label": "STRING",
+    "owner_id": "STRING",
+    "deleted_at": "STRING",
+    "rev": "INT64",
+    "sync_seq": "INT64",
+    "origin": "STRING"
+   }
+  },
+  "_EdgeTombstone": {
+   "group": "meta",
+   "key": "ekey",
+   "columns": {
+    "ekey": "STRING",
+    "src": "STRING",
+    "rel": "STRING",
+    "dst": "STRING",
+    "owner_id": "STRING",
+    "deleted_at": "STRING",
+    "sync_seq": "INT64",
+    "origin": "STRING"
+   }
+  },
+  "_DocMeta": {
+   "group": "meta",
+   "key": "doc_id",
+   "columns": {
+    "doc_id": "STRING",
+    "owner_id": "STRING",
+    "title": "STRING",
+    "origin": "STRING",
+    "content_hash": "STRING",
+    "chunk_count": "INT64",
+    "updated_at": "STRING",
+    "sync_seq": "INT64",
+    "needs_embed": "INT64",
+    "created_at": "STRING",
+    "content_time": "STRING",
+    "valid_from_date": "DATE",
+    "valid_until_date": "DATE",
+    "valid_from_prec": "STRING",
+    "valid_until_prec": "STRING",
+    "superseded_by": "STRING"
+   }
+  },
+  "_DocTombstone": {
+   "group": "meta",
+   "key": "doc_id",
+   "columns": {
+    "doc_id": "STRING",
+    "owner_id": "STRING",
+    "deleted_at": "STRING",
+    "sync_seq": "INT64"
+   }
+  },
+  "_MergeRejection": {
+   "group": "meta",
+   "key": "pair_key",
+   "columns": {
+    "pair_key": "STRING",
+    "owner_id": "STRING",
+    "a_id": "STRING",
+    "b_id": "STRING",
+    "rejected_at": "STRING",
+    "note": "STRING"
+   }
+  },
+  "_IdentifierIndex": {
+   "group": "derived",
+   "key": "entry_id",
+   "columns": {
+    "entry_id": "STRING",
+    "owner_id": "STRING",
+    "term": "STRING",
+    "kind": "STRING",
+    "target_id": "STRING",
+    "chunk_id": "STRING",
+    "field": "STRING",
+    "count": "INT64"
+   }
+  }
+ },
+ "edges": {
+  "PREREQUISITE_OF": {
+   "from": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "to": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "columns": {
+    "evidence": "STRING",
+    "confidence": "DOUBLE"
+   }
+  },
+  "RETURNS_TO": {
+   "from": "Concept",
+   "to": "Concept",
+   "columns": {
+    "evidence": "STRING",
+    "confidence": "DOUBLE"
+   }
+  },
+  "DERIVES_FROM": {
+   "from": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "to": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "columns": {
+    "evidence": "STRING",
+    "confidence": "DOUBLE"
+   }
+  },
+  "RELATED_TO": {
+   "from": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "to": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "columns": {
+    "evidence": "STRING",
+    "confidence": "DOUBLE"
+   }
+  },
+  "CROSSES": {
+   "from": "Bridge",
+   "to": "Domain",
+   "columns": {}
+  },
+  "CONNECTS": {
+   "from": "Bridge",
+   "to": [
+    "Concept",
+    "Decision"
+   ],
+   "columns": {
+    "role": "STRING"
+   }
+  },
+  "INHERITS_FROM": {
+   "from": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "to": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "columns": {
+    "evidence": "STRING",
+    "confidence": "DOUBLE"
+   }
+  },
+  "ATTACHES_TO": {
+   "from": "Record",
+   "to": [
+    "Concept",
+    "Decision"
+   ],
+   "columns": {
+    "type": "STRING",
+    "evidence": "STRING",
+    "confidence": "DOUBLE"
+   }
+  },
+  "ABOUT": {
+   "from": [
+    "Episode",
+    "Decision"
+   ],
+   "to": [
+    "Concept",
+    "Decision",
+    "Record",
+    "Episode"
+   ],
+   "columns": {
+    "evidence": "STRING",
+    "confidence": "DOUBLE"
+   }
+  },
+  "TYPED": {
+   "pairs": [
+    [
+     "Entity",
+     "Entity"
+    ],
+    [
+     "Entity",
+     "Concept"
+    ],
+    [
+     "Concept",
+     "Entity"
+    ],
+    [
+     "Entity",
+     "Decision"
+    ],
+    [
+     "Decision",
+     "Entity"
+    ]
+   ],
+   "columns": {
+    "type": "STRING",
+    "evidence": "STRING",
+    "confidence": "DOUBLE",
+    "props": "STRING"
+   }
+  },
+  "SUPERSEDES": {
+   "from": [
+    "Record",
+    "Decision",
+    "Concept"
+   ],
+   "to": [
+    "Record",
+    "Decision",
+    "Concept"
+   ],
+   "columns": {
+    "evidence": "STRING",
+    "confidence": "DOUBLE"
+   }
+  },
+  "MENTIONS": {
+   "from": "Chunk",
+   "to": [
+    "Concept",
+    "Decision"
+   ],
+   "columns": {
+    "method": "STRING"
+   }
+  },
+  "PARENT_OF": {
+   "from": "Domain",
+   "to": "Domain",
+   "columns": {}
+  },
+  "GOVERNS": {
+   "from": [
+    "Record",
+    "Decision"
+   ],
+   "to": "Path",
+   "columns": {
+    "subject": "STRING"
+   }
+  },
+  "PATH_PARENT_OF": {
+   "from": "Path",
+   "to": "Path",
+   "columns": {}
+  },
+  "IN_DOMAIN": {
+   "from": [
+    "Concept",
+    "Record",
+    "Episode",
+    "Decision",
+    "Entity"
+   ],
+   "to": "Domain",
+   "columns": {}
+  }
+ },
+ "constants": {
+  "tracked": [
+   "Concept",
+   "Episode",
+   "Record",
+   "Bridge",
+   "Entity",
+   "Decision"
+  ],
+  "edge_birth": [
+   "PREREQUISITE_OF",
+   "DERIVES_FROM",
+   "RELATED_TO",
+   "INHERITS_FROM",
+   "RETURNS_TO",
+   "CONNECTS",
+   "ATTACHES_TO",
+   "ABOUT",
+   "TYPED",
+   "SUPERSEDES"
+  ],
+  "index_rels": [
+   "GOVERNS",
+   "PATH_PARENT_OF"
+  ],
+  "evidence_rels_v3": [
+   "PREREQUISITE_OF",
+   "DERIVES_FROM",
+   "RELATED_TO",
+   "INHERITS_FROM",
+   "ABOUT"
+  ],
+  "page_labels": [
+   "Concept",
+   "Decision",
+   "Record",
+   "Episode"
+  ],
+  "semantic_labels": [
+   "Concept",
+   "Decision"
+  ],
+  "louvain_rel": "RELATED_TO",
+  "louvain_labels": [
+   "Concept"
+  ],
+  "v22_pairs": {
+   "PREREQUISITE_OF": [
+    [
+     "Concept",
+     "Concept"
+    ],
+    [
+     "Concept",
+     "Decision"
+    ],
+    [
+     "Decision",
+     "Concept"
+    ],
+    [
+     "Decision",
+     "Decision"
+    ]
+   ],
+   "DERIVES_FROM": [
+    [
+     "Concept",
+     "Concept"
+    ],
+    [
+     "Concept",
+     "Decision"
+    ],
+    [
+     "Decision",
+     "Concept"
+    ],
+    [
+     "Decision",
+     "Decision"
+    ]
+   ],
+   "INHERITS_FROM": [
+    [
+     "Concept",
+     "Concept"
+    ],
+    [
+     "Concept",
+     "Decision"
+    ],
+    [
+     "Decision",
+     "Concept"
+    ],
+    [
+     "Decision",
+     "Decision"
+    ]
+   ],
+   "RELATED_TO": [
+    [
+     "Concept",
+     "Concept"
+    ]
+   ],
+   "ABOUT": [
+    [
+     "Decision",
+     "Concept"
+    ],
+    [
+     "Decision",
+     "Decision"
+    ],
+    [
+     "Episode",
+     "Concept"
+    ],
+    [
+     "Episode",
+     "Decision"
+    ]
+   ]
+  },
+  "standard_record_pairs": {
+   "RELATED_TO": [
+    [
+     "Record",
+     "Record"
+    ]
+   ],
+   "DERIVES_FROM": [
+    [
+     "Record",
+     "Record"
+    ]
+   ]
+  }
+ },
+ "migrations": [
+  {
+   "version": 1,
+   "statements": [
+    "ALTER TABLE Concept ADD updated_at STRING DEFAULT ''",
+    "ALTER TABLE Concept ADD rev INT64 DEFAULT 0",
+    "ALTER TABLE Concept ADD sync_seq INT64 DEFAULT 0",
+    "ALTER TABLE Episode ADD updated_at STRING DEFAULT ''",
+    "ALTER TABLE Episode ADD rev INT64 DEFAULT 0",
+    "ALTER TABLE Episode ADD sync_seq INT64 DEFAULT 0",
+    "ALTER TABLE Record ADD updated_at STRING DEFAULT ''",
+    "ALTER TABLE Record ADD rev INT64 DEFAULT 0",
+    "ALTER TABLE Record ADD sync_seq INT64 DEFAULT 0",
+    "ALTER TABLE Bridge ADD updated_at STRING DEFAULT ''",
+    "ALTER TABLE Bridge ADD rev INT64 DEFAULT 0",
+    "ALTER TABLE Bridge ADD sync_seq INT64 DEFAULT 0",
+    "ALTER TABLE Entity ADD updated_at STRING DEFAULT ''",
+    "ALTER TABLE Entity ADD rev INT64 DEFAULT 0",
+    "ALTER TABLE Entity ADD sync_seq INT64 DEFAULT 0",
+    "ALTER TABLE Decision ADD updated_at STRING DEFAULT ''",
+    "ALTER TABLE Decision ADD rev INT64 DEFAULT 0",
+    "ALTER TABLE Decision ADD sync_seq INT64 DEFAULT 0"
+   ]
+  },
+  {
+   "version": 2,
+   "statements": [
+    "ALTER TABLE Bridge ADD owner_id STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 3,
+   "statements": [
+    "ALTER TABLE PREREQUISITE_OF ADD evidence STRING DEFAULT ''",
+    "ALTER TABLE PREREQUISITE_OF ADD confidence DOUBLE DEFAULT 0.0",
+    "ALTER TABLE DERIVES_FROM ADD evidence STRING DEFAULT ''",
+    "ALTER TABLE DERIVES_FROM ADD confidence DOUBLE DEFAULT 0.0",
+    "ALTER TABLE RELATED_TO ADD evidence STRING DEFAULT ''",
+    "ALTER TABLE RELATED_TO ADD confidence DOUBLE DEFAULT 0.0",
+    "ALTER TABLE INHERITS_FROM ADD evidence STRING DEFAULT ''",
+    "ALTER TABLE INHERITS_FROM ADD confidence DOUBLE DEFAULT 0.0",
+    "ALTER TABLE ABOUT ADD evidence STRING DEFAULT ''",
+    "ALTER TABLE ABOUT ADD confidence DOUBLE DEFAULT 0.0"
+   ]
+  },
+  {
+   "version": 4,
+   "statements": [
+    "ALTER TABLE Chunk ADD owner_id STRING DEFAULT ''",
+    "ALTER TABLE Chunk ADD char_start INT64 DEFAULT -1",
+    "ALTER TABLE Chunk ADD char_end INT64 DEFAULT -1"
+   ]
+  },
+  {
+   "version": 5,
+   "statements": [
+    "ALTER TABLE _DocMeta ADD sync_seq INT64 DEFAULT 0"
+   ]
+  },
+  {
+   "version": 6,
+   "statements": [
+    "ALTER TABLE _DocMeta ADD needs_embed INT64 DEFAULT 0"
+   ]
+  },
+  {
+   "version": 7,
+   "statements": [
+    "ALTER TABLE Concept ADD content_time STRING DEFAULT ''",
+    "ALTER TABLE Record ADD content_time STRING DEFAULT ''",
+    "ALTER TABLE _DocMeta ADD created_at STRING DEFAULT ''",
+    "ALTER TABLE _DocMeta ADD content_time STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 12,
+   "statements": [
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Concept TO Decision",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Decision TO Concept",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Decision TO Decision",
+    "ALTER TABLE DERIVES_FROM ADD FROM Concept TO Decision",
+    "ALTER TABLE DERIVES_FROM ADD FROM Decision TO Concept",
+    "ALTER TABLE DERIVES_FROM ADD FROM Decision TO Decision",
+    "ALTER TABLE CONNECTS ADD FROM Bridge TO Decision",
+    "ALTER TABLE INHERITS_FROM ADD FROM Concept TO Decision",
+    "ALTER TABLE INHERITS_FROM ADD FROM Decision TO Concept",
+    "ALTER TABLE INHERITS_FROM ADD FROM Decision TO Decision",
+    "ALTER TABLE ATTACHES_TO ADD FROM Record TO Decision",
+    "ALTER TABLE ABOUT ADD FROM Episode TO Decision",
+    "ALTER TABLE ABOUT ADD FROM Decision TO Concept",
+    "ALTER TABLE ABOUT ADD FROM Decision TO Decision",
+    "ALTER TABLE SUPERSEDES ADD FROM Record TO Decision",
+    "ALTER TABLE SUPERSEDES ADD FROM Decision TO Record",
+    "ALTER TABLE SUPERSEDES ADD FROM Decision TO Decision",
+    "ALTER TABLE SUPERSEDES ADD FROM Decision TO Concept",
+    "ALTER TABLE SUPERSEDES ADD FROM Concept TO Decision",
+    "ALTER TABLE MENTIONS ADD FROM Chunk TO Decision",
+    "ALTER TABLE GOVERNS ADD FROM Decision TO Path",
+    "ALTER TABLE IN_DOMAIN ADD FROM Decision TO Domain"
+   ]
+  },
+  {
+   "version": 14,
+   "statements": [
+    "ALTER TABLE PREREQUISITE_OF ADD created STRING DEFAULT ''",
+    "ALTER TABLE DERIVES_FROM ADD created STRING DEFAULT ''",
+    "ALTER TABLE RELATED_TO ADD created STRING DEFAULT ''",
+    "ALTER TABLE INHERITS_FROM ADD created STRING DEFAULT ''",
+    "ALTER TABLE RETURNS_TO ADD created STRING DEFAULT ''",
+    "ALTER TABLE CONNECTS ADD created STRING DEFAULT ''",
+    "ALTER TABLE ATTACHES_TO ADD created STRING DEFAULT ''",
+    "ALTER TABLE ABOUT ADD created STRING DEFAULT ''",
+    "ALTER TABLE TYPED ADD created STRING DEFAULT ''",
+    "ALTER TABLE SUPERSEDES ADD created STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 15,
+   "statements": [
+    "ALTER TABLE Record ADD valid_from STRING DEFAULT ''",
+    "ALTER TABLE Record ADD valid_until STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 16,
+   "statements": [
+    "ALTER TABLE ATTACHES_TO ADD evidence STRING DEFAULT ''",
+    "ALTER TABLE ATTACHES_TO ADD confidence DOUBLE DEFAULT 0.0"
+   ]
+  },
+  {
+   "version": 20,
+   "statements": [
+    "ALTER TABLE ChunkVec ADD encoder_runtime STRING DEFAULT ''",
+    "ALTER TABLE NodeVec ADD encoder_runtime STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 21,
+   "statements": [
+    "ALTER TABLE Chunk ADD lex STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 22,
+   "statements": [
+    "ALTER TABLE _DocMeta ADD valid_from STRING DEFAULT ''",
+    "ALTER TABLE _DocMeta ADD valid_until STRING DEFAULT ''",
+    "ALTER TABLE _DocMeta ADD superseded_by STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 23,
+   "statements": [
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Concept TO Record",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Concept TO Episode",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Decision TO Record",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Decision TO Episode",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Record TO Concept",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Record TO Decision",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Record TO Record",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Record TO Episode",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Episode TO Concept",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Episode TO Decision",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Episode TO Record",
+    "ALTER TABLE PREREQUISITE_OF ADD FROM Episode TO Episode",
+    "ALTER TABLE DERIVES_FROM ADD FROM Concept TO Record",
+    "ALTER TABLE DERIVES_FROM ADD FROM Concept TO Episode",
+    "ALTER TABLE DERIVES_FROM ADD FROM Decision TO Record",
+    "ALTER TABLE DERIVES_FROM ADD FROM Decision TO Episode",
+    "ALTER TABLE DERIVES_FROM ADD FROM Record TO Concept",
+    "ALTER TABLE DERIVES_FROM ADD FROM Record TO Decision",
+    "ALTER TABLE DERIVES_FROM ADD FROM Record TO Record",
+    "ALTER TABLE DERIVES_FROM ADD FROM Record TO Episode",
+    "ALTER TABLE DERIVES_FROM ADD FROM Episode TO Concept",
+    "ALTER TABLE DERIVES_FROM ADD FROM Episode TO Decision",
+    "ALTER TABLE DERIVES_FROM ADD FROM Episode TO Record",
+    "ALTER TABLE DERIVES_FROM ADD FROM Episode TO Episode",
+    "ALTER TABLE RELATED_TO ADD FROM Concept TO Decision",
+    "ALTER TABLE RELATED_TO ADD FROM Concept TO Record",
+    "ALTER TABLE RELATED_TO ADD FROM Concept TO Episode",
+    "ALTER TABLE RELATED_TO ADD FROM Decision TO Concept",
+    "ALTER TABLE RELATED_TO ADD FROM Decision TO Decision",
+    "ALTER TABLE RELATED_TO ADD FROM Decision TO Record",
+    "ALTER TABLE RELATED_TO ADD FROM Decision TO Episode",
+    "ALTER TABLE RELATED_TO ADD FROM Record TO Concept",
+    "ALTER TABLE RELATED_TO ADD FROM Record TO Decision",
+    "ALTER TABLE RELATED_TO ADD FROM Record TO Record",
+    "ALTER TABLE RELATED_TO ADD FROM Record TO Episode",
+    "ALTER TABLE RELATED_TO ADD FROM Episode TO Concept",
+    "ALTER TABLE RELATED_TO ADD FROM Episode TO Decision",
+    "ALTER TABLE RELATED_TO ADD FROM Episode TO Record",
+    "ALTER TABLE RELATED_TO ADD FROM Episode TO Episode",
+    "ALTER TABLE INHERITS_FROM ADD FROM Concept TO Record",
+    "ALTER TABLE INHERITS_FROM ADD FROM Concept TO Episode",
+    "ALTER TABLE INHERITS_FROM ADD FROM Decision TO Record",
+    "ALTER TABLE INHERITS_FROM ADD FROM Decision TO Episode",
+    "ALTER TABLE INHERITS_FROM ADD FROM Record TO Concept",
+    "ALTER TABLE INHERITS_FROM ADD FROM Record TO Decision",
+    "ALTER TABLE INHERITS_FROM ADD FROM Record TO Record",
+    "ALTER TABLE INHERITS_FROM ADD FROM Record TO Episode",
+    "ALTER TABLE INHERITS_FROM ADD FROM Episode TO Concept",
+    "ALTER TABLE INHERITS_FROM ADD FROM Episode TO Decision",
+    "ALTER TABLE INHERITS_FROM ADD FROM Episode TO Record",
+    "ALTER TABLE INHERITS_FROM ADD FROM Episode TO Episode",
+    "ALTER TABLE ABOUT ADD FROM Episode TO Record",
+    "ALTER TABLE ABOUT ADD FROM Episode TO Episode",
+    "ALTER TABLE ABOUT ADD FROM Decision TO Record",
+    "ALTER TABLE ABOUT ADD FROM Decision TO Episode"
+   ]
+  },
+  {
+   "version": 24,
+   "statements": [
+    "ALTER TABLE NodeVec ADD colbert STRING DEFAULT ''",
+    "ALTER TABLE NodeVec ADD colbert_books STRING DEFAULT ''",
+    "ALTER TABLE NodeVec ADD colbert_hash STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 25,
+   "statements": [
+    "ALTER TABLE PREREQUISITE_OF ADD origin STRING DEFAULT ''",
+    "ALTER TABLE RETURNS_TO ADD origin STRING DEFAULT ''",
+    "ALTER TABLE DERIVES_FROM ADD origin STRING DEFAULT ''",
+    "ALTER TABLE RELATED_TO ADD origin STRING DEFAULT ''",
+    "ALTER TABLE INHERITS_FROM ADD origin STRING DEFAULT ''",
+    "ALTER TABLE ATTACHES_TO ADD origin STRING DEFAULT ''",
+    "ALTER TABLE ABOUT ADD origin STRING DEFAULT ''",
+    "ALTER TABLE SUPERSEDES ADD origin STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 26,
+   "statements": [
+    "ALTER TABLE Entity ADD domain STRING DEFAULT ''",
+    "ALTER TABLE Entity ADD props STRING DEFAULT ''",
+    "ALTER TABLE IN_DOMAIN ADD FROM Entity TO Domain",
+    "ALTER TABLE TYPED ADD FROM Entity TO Concept",
+    "ALTER TABLE TYPED ADD FROM Concept TO Entity",
+    "ALTER TABLE TYPED ADD FROM Entity TO Decision",
+    "ALTER TABLE TYPED ADD FROM Decision TO Entity",
+    "ALTER TABLE TYPED ADD evidence STRING DEFAULT ''",
+    "ALTER TABLE TYPED ADD confidence DOUBLE",
+    "ALTER TABLE TYPED ADD origin STRING DEFAULT ''",
+    "ALTER TABLE TYPED ADD props STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 27,
+   "statements": [
+    "ALTER TABLE Concept ADD valid_from STRING DEFAULT ''",
+    "ALTER TABLE Concept ADD valid_until STRING DEFAULT ''"
+   ]
+  },
+  {
+   "version": 28,
+   "statements": [
+    "ALTER TABLE Concept ADD valid_from_date DATE",
+    "ALTER TABLE Concept ADD valid_until_date DATE",
+    "ALTER TABLE Record ADD valid_from_date DATE",
+    "ALTER TABLE Record ADD valid_until_date DATE",
+    "ALTER TABLE Decision ADD valid_from_date DATE",
+    "ALTER TABLE Decision ADD valid_until_date DATE"
+   ]
+  },
+  {
+   "version": 29,
+   "statements": [
+    "ALTER TABLE Concept ADD valid_from_prec STRING",
+    "ALTER TABLE Concept ADD valid_until_prec STRING",
+    "ALTER TABLE Record ADD valid_from_prec STRING",
+    "ALTER TABLE Record ADD valid_until_prec STRING",
+    "ALTER TABLE Decision ADD valid_from_prec STRING",
+    "ALTER TABLE Decision ADD valid_until_prec STRING",
+    "ALTER TABLE _DocMeta ADD valid_from_date DATE",
+    "ALTER TABLE _DocMeta ADD valid_until_date DATE",
+    "ALTER TABLE _DocMeta ADD valid_from_prec STRING",
+    "ALTER TABLE _DocMeta ADD valid_until_prec STRING"
+   ]
+  },
+  {
+   "version": 32,
+   "statements": [
+    "ALTER TABLE Entity ADD types STRING[]",
+    "ALTER TABLE Entity ADD created STRING DEFAULT ''",
+    "ALTER TABLE Entity ADD content_time STRING DEFAULT ''",
+    "ALTER TABLE Entity ADD valid_from_date DATE",
+    "ALTER TABLE Entity ADD valid_until_date DATE",
+    "ALTER TABLE Entity ADD valid_from_prec STRING",
+    "ALTER TABLE Entity ADD valid_until_prec STRING"
+   ]
+  }
+ ],
+ "drops": [
+  {
+   "version": 31,
+   "columns": {
+    "Concept": [
+     "valid_from",
+     "valid_until"
+    ],
+    "Record": [
+     "valid_from",
+     "valid_until"
+    ],
+    "_DocMeta": [
+     "valid_from",
+     "valid_until"
+    ]
+   }
+  }
+ ],
+ "node_schema": {
+  "node_map": {
+   "record": [
+    "Record",
+    "record_id"
+   ],
+   "concept": [
+    "Concept",
+    "concept_id"
+   ],
+   "domain": [
+    "Domain",
+    "name"
+   ],
+   "bridge": [
+    "Bridge",
+    "bridge_id"
+   ],
+   "episode": [
+    "Episode",
+    "episode_id"
+   ],
+   "decision": [
+    "Decision",
+    "decision_id"
+   ]
+  },
+  "cc_edges": {
+   "relates_to": "RELATED_TO",
+   "prerequisite_of": "PREREQUISITE_OF",
+   "derives_from": "DERIVES_FROM",
+   "inherits_from": "INHERITS_FROM",
+   "returns_to": "RETURNS_TO"
+  },
+  "ec_edges": {
+   "about": "ABOUT"
+  },
+  "supersedes": {
+   "edge": "supersedes",
+   "rel": "SUPERSEDES",
+   "kinds": [
+    "record",
+    "decision",
+    "concept"
+   ]
+  },
+  "owner_scoped_labels": [
+   "Record",
+   "Concept",
+   "Episode",
+   "Bridge",
+   "Entity",
+   "Decision"
+  ],
+  "kept_fields": {
+   "Concept": [
+    "content_time",
+    "domain",
+    "one_liner",
+    "props",
+    "tags",
+    "title",
+    "valid_from",
+    "valid_until"
+   ],
+   "Record": [
+    "content_time",
+    "domain",
+    "props",
+    "tags",
+    "title",
+    "valid_from",
+    "valid_until"
+   ],
+   "Decision": [
+    "domain",
+    "props",
+    "tags",
+    "title"
+   ],
+   "Episode": [
+    "date",
+    "domain",
+    "props",
+    "summary",
+    "tags",
+    "title"
+   ],
+   "Bridge": [
+    "props",
+    "title"
+   ],
+   "Domain": [],
+   "Entity": [
+    "content_time",
+    "domain",
+    "props",
+    "tags",
+    "title",
+    "types",
+    "valid_from",
+    "valid_until"
+   ]
+  },
+  "contract_fields": [
+   "content_time",
+   "date",
+   "domain",
+   "one_liner",
+   "props",
+   "summary",
+   "tags",
+   "title",
+   "types",
+   "valid_from",
+   "valid_until"
+  ],
+  "interval_fields": {
+   "record": [
+    "valid_from",
+    "valid_until"
+   ],
+   "concept": [
+    "valid_from",
+    "valid_until"
+   ],
+   "decision": [
+    "props.valid_from",
+    "props.valid_until"
+   ],
+   "entity": [
+    "valid_from",
+    "valid_until"
+   ]
+  },
+  "node_fields": {
+   "Concept": [
+    [
+     "title",
+     "sync"
+    ],
+    [
+     "domain",
+     "sync"
+    ],
+    [
+     "tags",
+     "sync"
+    ],
+    [
+     "props",
+     "sync"
+    ],
+    [
+     "topic"
+    ],
+    [
+     "one_liner",
+     "late"
+    ],
+    [
+     "status"
+    ],
+    [
+     "stem"
+    ],
+    [
+     "content_time",
+     "sync"
+    ],
+    [
+     "valid_from",
+     "late"
+    ],
+    [
+     "valid_until",
+     "late"
+    ]
+   ],
+   "Episode": [
+    [
+     "title",
+     "sync"
+    ],
+    [
+     "date",
+     "sync"
+    ],
+    [
+     "domain",
+     "sync"
+    ],
+    [
+     "summary",
+     "sync"
+    ],
+    [
+     "tags",
+     "sync"
+    ],
+    [
+     "pinned"
+    ],
+    [
+     "props",
+     "late"
+    ]
+   ],
+   "Record": [
+    [
+     "title",
+     "sync"
+    ],
+    [
+     "domain",
+     "sync"
+    ],
+    [
+     "tags",
+     "sync"
+    ],
+    [
+     "props",
+     "sync"
+    ],
+    [
+     "content_time",
+     "sync"
+    ],
+    [
+     "valid_from",
+     "sync"
+    ],
+    [
+     "valid_until",
+     "sync"
+    ]
+   ],
+   "Bridge": [
+    [
+     "title"
+    ],
+    [
+     "status"
+    ],
+    [
+     "source_domain"
+    ],
+    [
+     "target_domain"
+    ],
+    [
+     "props"
+    ]
+   ],
+   "Entity": [
+    [
+     "type"
+    ],
+    [
+     "types"
+    ],
+    [
+     "title"
+    ],
+    [
+     "tags"
+    ],
+    [
+     "domain"
+    ],
+    [
+     "props"
+    ],
+    [
+     "theme_id"
+    ],
+    [
+     "content_time"
+    ],
+    [
+     "valid_from"
+    ],
+    [
+     "valid_until"
+    ]
+   ],
+   "Decision": [
+    [
+     "title",
+     "sync"
+    ],
+    [
+     "domain",
+     "sync"
+    ],
+    [
+     "tags",
+     "sync"
+    ],
+    [
+     "props",
+     "sync"
+    ]
+   ]
+  }
+ },
+ "axioms": {
+  "disjoint_node_kinds": [
+   "Concept",
+   "Decision",
+   "Record",
+   "Episode",
+   "Bridge",
+   "Domain",
+   "Entity"
+  ],
+  "relations": {
+   "RELATED_TO": {
+    "symmetric": true
+   },
+   "SUPERSEDES": {
+    "asymmetric": true,
+    "irreflexive": true
+   },
+   "PARENT_OF": {
+    "irreflexive": true,
+    "at_most_one": "parent",
+    "sub_relation_of": "DOMAIN_ANCESTOR_OF"
+   },
+   "PATH_PARENT_OF": {
+    "irreflexive": true,
+    "at_most_one": "parent",
+    "sub_relation_of": "PATH_ANCESTOR_OF"
+   },
+   "DOMAIN_ANCESTOR_OF": {
+    "transitive": true,
+    "derived": true
+   },
+   "PATH_ANCESTOR_OF": {
+    "transitive": true,
+    "derived": true
+   }
+  }
+ }
+}

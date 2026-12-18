@@ -1,0 +1,46 @@
+{
+ "source": "api/graphmd.py generated_block at main afee6e32, before topic profiles",
+ "facts": {
+  "domains": [
+   "research/eval",
+   "engineering/api"
+  ],
+  "domain_counts": {
+   "research/eval": 3,
+   "engineering/api": 2
+  },
+  "node_types": [
+   "alpha"
+  ],
+  "edge_types": [
+   "beta"
+  ]
+ },
+ "blocks": {
+  "en": "<!-- vinc:generated start · copied from the ontology below this line -->\n## Domains in this graph\nresearch/eval (3) · engineering/api (2)\nA slash makes a tree: 'research/eval' files that node under 'research', with nothing extra to author. Walk it with vinc_neighbors('domain:research').\n\n## Types in use\nnode types: alpha\nedge types: beta (beyond the eight in Relations).\n\n## Types of this space\nnone yet\n<!-- vinc:generated end -->",
+  "ko": "<!-- vinc:generated start · 여기부터 그래프에서 옮겨 적습니다 -->\n## 이 그래프의 도메인\nresearch/eval (3) · engineering/api (2)\n슬래시가 계층이 됩니다: 'research/eval' 은 그 노드를 'research' 아래 둡니다. 따로 저작할 것이 없습니다. vinc_neighbors('domain:research') 로 걸어 내려가십시오.\n\n## 사용 중인 타입\n노드 타입: alpha\n엣지 타입: beta(관계 절의 여덟 외에).\n\n## 이 공간의 타입\n아직 없음\n<!-- vinc:generated end -->"
+ },
+ "default_reply_keys": [
+  "kind",
+  "executed",
+  "source",
+  "owner",
+  "scope",
+  "missing",
+  "doc_id",
+  "text"
+ ],
+ "stored_reply_keys": [
+  "kind",
+  "executed",
+  "source",
+  "owner",
+  "scope",
+  "doc_id",
+  "text",
+  "generated_recomputed",
+  "roles_section",
+  "schema_sections",
+  "updated_at"
+ ]
+}

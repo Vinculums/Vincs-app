@@ -1,0 +1,44 @@
+name: vinc
+
+services:
+  hub:
+    image: ghcr.io/vinculums/vinc-hub:latest
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      VINC_SELF_HOSTED: "on"
+      VINC_LOCAL_PASSWORD_HASH: ${VINC_LOCAL_PASSWORD_HASH:?run selfhost hash-password and put the value in .env}
+      VINC_PUBLIC_URL: ${VINC_PUBLIC_URL:-}
+      VINC_TRUST_PROXY: ${VINC_TRUST_PROXY:-off}
+      VINC_DATABASE_URI: ${VINC_DATABASE_URI:-}
+      VINC_DATABASE_SECRET: ${VINC_DATABASE_SECRET:-}
+      VINC_DATABASE_ACCEPT_PLAINTEXT: ${VINC_DATABASE_ACCEPT_PLAINTEXT:-off}
+    volumes:
+      - vinc-data:/data
+    ports:
+      - "127.0.0.1:${VINC_PORT:-8790}:8790"
+
+  caddy:
+    profiles: ["tls"]
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${VINC_DOMAIN:-localhost} --to hub:8790
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+
+  neo4j:
+    profiles: ["neo4j"]
+    image: neo4j:2026.01-community
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${VINC_DATABASE_SECRET:-}
+    volumes:
+      - neo4j-data:/data
+
+volumes:
+  vinc-data:
+  caddy-data:
+  neo4j-data:

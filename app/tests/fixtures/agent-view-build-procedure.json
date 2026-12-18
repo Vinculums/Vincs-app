@@ -1,0 +1,203 @@
+{
+ "roles": [
+  {
+   "id": "concept:agent-maker",
+   "title": "Maker",
+   "domain": "agent/roles"
+  },
+  {
+   "id": "concept:agent-checker",
+   "title": "Checker",
+   "domain": "agent/roles"
+  }
+ ],
+ "reads": [
+  {
+   "executed": true,
+   "found": true,
+   "node": {
+    "id": "concept:agent-maker",
+    "title": "Maker",
+    "domain": "agent/roles",
+    "props": {
+     "tier": "execute",
+     "mission": "Takes one package from its Linear issue and acceptance rows to a draft pull request.",
+     "procedures": [
+      "concept:procedure-build-a-package",
+      "concept:procedure-reason-in-a-sandbox"
+     ],
+     "disallowed_tools": [
+      "vinc_delete"
+     ],
+     "capabilities": {
+      "deny": [
+       "vinc.write"
+      ]
+     },
+     "never": [
+      "push to main"
+     ],
+     "person_only": [
+      {
+       "action": "merge",
+       "reason": "merge"
+      }
+     ],
+     "gates": [
+      {
+       "id": "person_only",
+       "check": {
+        "type": "person_only"
+       },
+       "on_fail": "interrupt"
+      }
+     ]
+    }
+   },
+   "procedures": [
+    {
+     "id": "concept:procedure-build-a-package",
+     "title": "Build a package",
+     "one_liner": "Take one package to a draft pull request.",
+     "domain": "agent/procedures",
+     "rev": 3,
+     "props": {
+      "kind": "procedure",
+      "agent": "concept:agent-maker",
+      "never": [
+       "merge a pull request"
+      ]
+     },
+     "policies": [
+      "decision:policy-route-work-by-size-and-risk"
+     ],
+     "decisions": [
+      "decision:agent-roles-carry-the-gated-contract",
+      "decision:every-package-applies-its-triggered-principles",
+      "decision:maker-and-checker-carry-the-sandbox-and-session-rules",
+      "decision:only-the-curator-writes-the-graph",
+      "decision:roles-name-applied-principles-with-the-decision-each-changed",
+      "decision:sessions-enqueue-merges-themselves",
+      "decision:source-files-carry-no-comments-or-node-ids",
+      "decision:the-roster-is-maker-checker-reader-curator"
+     ]
+    },
+    {
+     "id": "concept:procedure-reason-in-a-sandbox",
+     "title": "Reason in a sandbox",
+     "one_liner": "Query a task-scoped Relate graph read-only.",
+     "domain": "agent/procedures",
+     "rev": 2,
+     "props": {
+      "kind": "procedure",
+      "agent": "concept:agent-maker"
+     },
+     "policies": [
+      "decision:policy-route-work-by-size-and-risk"
+     ],
+     "decisions": []
+    }
+   ],
+   "policies": [
+    {
+     "id": "decision:policy-route-work-by-size-and-risk",
+     "title": "Policy: every package is routed by size and risk before work starts",
+     "rule": {
+      "disallowed_tools": [
+       "WebSearch"
+      ],
+      "capabilities": {
+       "deny": [
+        "github.pr.merge"
+       ]
+      }
+     },
+     "domain": "agent/policies"
+    }
+   ],
+   "decisions": [
+    {
+     "id": "decision:agent-roles-carry-the-gated-contract",
+     "title": "Agent roles carry the gated contract",
+     "domain": "agent/decisions"
+    },
+    {
+     "id": "decision:every-package-applies-its-triggered-principles",
+     "title": "Every package applies its triggered principles",
+     "domain": "agent/decisions"
+    },
+    {
+     "id": "decision:maker-and-checker-carry-the-sandbox-and-session-rules",
+     "title": "The Maker and Checker roles carry the sandbox step and the session rules",
+     "domain": "agent/decisions"
+    },
+    {
+     "id": "decision:only-the-curator-writes-the-graph",
+     "title": "Only the Curator writes the graph",
+     "domain": "agent/decisions"
+    },
+    {
+     "id": "decision:roles-name-applied-principles-with-the-decision-each-changed",
+     "title": "Roles name applied principles with the decision each changed",
+     "domain": "agent/decisions"
+    },
+    {
+     "id": "decision:sessions-enqueue-merges-themselves",
+     "title": "Sessions enqueue merges themselves",
+     "domain": "agent/decisions"
+    },
+    {
+     "id": "decision:source-files-carry-no-comments-or-node-ids",
+     "title": "Source files carry no comments or node ids",
+     "domain": "agent/decisions"
+    },
+    {
+     "id": "decision:the-roster-is-maker-checker-reader-curator",
+     "title": "The roster is Maker, Checker, Reader and Curator",
+     "domain": "agent/decisions"
+    }
+   ],
+   "agent_decisions": [
+    "decision:agent-roles-carry-the-gated-contract",
+    "decision:maker-and-checker-carry-the-sandbox-and-session-rules",
+    "decision:roles-name-applied-principles-with-the-decision-each-changed",
+    "decision:the-roster-is-maker-checker-reader-curator"
+   ]
+  },
+  {
+   "executed": true,
+   "found": true,
+   "node": {
+    "id": "concept:agent-checker",
+    "title": "Checker",
+    "domain": "agent/roles",
+    "props": {
+     "tier": "verify",
+     "mission": "Checks a package against its numbered acceptance rows.",
+     "procedures": [
+      "concept:procedure-check-a-package"
+     ],
+     "disallowed_tools": [
+      "Edit",
+      "Write"
+     ]
+    }
+   },
+   "procedures": [
+    {
+     "id": "concept:procedure-check-a-package",
+     "title": "Check a package",
+     "one_liner": "Check one draft pull request.",
+     "domain": "agent/procedures",
+     "rev": 1,
+     "props": {
+      "kind": "procedure",
+      "agent": "concept:agent-checker"
+     },
+     "policies": [],
+     "decisions": []
+    }
+   ]
+  }
+ ]
+}

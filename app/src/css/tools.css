@@ -1,0 +1,6 @@
+.tools-preview:not(:empty) { margin: var(--space-3, .75rem) 0; }
+.tools-opt {
+  display: flex; align-items: center; gap: .6rem; cursor: pointer;
+}
+.tools-opt select { margin-left: auto; }
+

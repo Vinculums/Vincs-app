@@ -1,0 +1,239 @@
+{
+ "docs": [
+  {
+   "content_hash": "abc",
+   "content_time": "",
+   "created_at": "2026-11-01",
+   "doc_id": "doc:guide",
+   "origin": "markdown:Guide.md",
+   "superseded_by": "",
+   "text": "# Guide\n\nFirst line\n## body\nSecond line\n",
+   "title": "Guide",
+   "topic": "work/search",
+   "updated_at": "2026-11-03T10:00:00Z",
+   "valid_from": "",
+   "valid_until": ""
+  },
+  {
+   "content_hash": "",
+   "content_time": "",
+   "created_at": "",
+   "doc_id": "doc:empty",
+   "origin": "",
+   "superseded_by": "doc:guide",
+   "text": "",
+   "title": "Empty",
+   "topic": "",
+   "updated_at": "",
+   "valid_from": "",
+   "valid_until": ""
+  },
+  {
+   "content_hash": "",
+   "content_time": "",
+   "created_at": "",
+   "doc_id": "doc:Guide",
+   "origin": "",
+   "superseded_by": "",
+   "text": "  indented start",
+   "title": "Case twin doc",
+   "topic": "work",
+   "updated_at": "",
+   "valid_from": "",
+   "valid_until": ""
+  }
+ ],
+ "edges": [
+  {
+   "confidence": 0.9,
+   "created": "2026-11-02",
+   "evidence": "the decision is about it",
+   "from": "decision:use a/b:c?",
+   "superseded_by": "",
+   "to": "concept:hybrid search",
+   "type": "about",
+   "valid_from": "2026-01-01",
+   "valid_to": "2026-06-30"
+  },
+  {
+   "evidence": "case twins",
+   "from": "concept:hybrid search",
+   "to": "concept:Hybrid Search",
+   "type": "relates_to"
+  },
+  {
+   "evidence": "line one\nline two",
+   "from": "concept:doc.doc:guide",
+   "to": "concept:hybrid search",
+   "type": "relates_to"
+  },
+  {
+   "evidence": "",
+   "from": "person:maya",
+   "to": "concept:doc.doc:guide",
+   "type": "wrote"
+  },
+  {
+   "evidence": "unicode target",
+   "from": "concept:con",
+   "to": "concept:지식-그래프",
+   "type": "relates_to"
+  },
+  {
+   "evidence": "x",
+   "from": "record:document",
+   "to": "person:maya",
+   "type": "about"
+  }
+ ],
+ "nodes": [
+  {
+   "content_time": "",
+   "created": "2026-11-01T09:00:00Z",
+   "date": "",
+   "domain": "work/search",
+   "id": "concept:hybrid search",
+   "one_liner": "Lexical plus vector retrieval.",
+   "props": {
+    "active": true,
+    "body": "a prop named body",
+    "colon": "a: b",
+    "id": "prop-id",
+    "long": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+    "name": "Hybrid",
+    "nested": {
+     "a": {},
+     "b": [
+      1,
+      "2"
+     ]
+    },
+    "none": null,
+    "numeric_text": "123",
+    "rank": 3,
+    "type": "prop-type",
+    "weight": 0.25
+   },
+   "summary": "",
+   "tags": [
+    "search",
+    "rag"
+   ],
+   "title": "Hybrid search",
+   "type": "concept",
+   "valid_from": "",
+   "valid_until": ""
+  },
+  {
+   "content_time": "",
+   "created": "2026-11-01T09:00:00Z",
+   "date": "",
+   "domain": "work/search",
+   "id": "concept:Hybrid Search",
+   "one_liner": "",
+   "props": {},
+   "summary": "",
+   "tags": [],
+   "title": "Case collision",
+   "type": "concept",
+   "valid_from": "",
+   "valid_until": ""
+  },
+  {
+   "content_time": "",
+   "created": "2026-11-01T09:00:00Z",
+   "date": "",
+   "domain": "work/search",
+   "id": "decision:use a/b:c?",
+   "one_liner": "",
+   "props": {},
+   "summary": "Line one\nLine two",
+   "tags": [],
+   "title": "Unsafe: name",
+   "type": "decision",
+   "valid_from": "2026-01-01",
+   "valid_until": "2026-12-31"
+  },
+  {
+   "content_time": "",
+   "created": "2026-11-01T09:00:00Z",
+   "date": "",
+   "domain": "work/search",
+   "id": "concept:con",
+   "one_liner": "",
+   "props": {},
+   "summary": "",
+   "tags": [],
+   "title": "Reserved device name",
+   "type": "concept",
+   "valid_from": "",
+   "valid_until": ""
+  },
+  {
+   "content_time": "",
+   "created": "2026-11-01T09:00:00Z",
+   "date": "",
+   "domain": "work/search",
+   "id": "concept:지식-그래프",
+   "one_liner": "",
+   "props": {},
+   "summary": "",
+   "tags": [
+    "한국어"
+   ],
+   "title": "지식 그래프",
+   "type": "concept",
+   "valid_from": "",
+   "valid_until": ""
+  },
+  {
+   "content_time": "",
+   "created": "2026-11-01T09:00:00Z",
+   "date": "",
+   "domain": "work/search",
+   "id": "concept:doc.doc:guide",
+   "one_liner": "",
+   "props": {
+    "source": "vault"
+   },
+   "summary": "",
+   "tags": [
+    "guide"
+   ],
+   "title": "Guide mirror",
+   "type": "concept",
+   "valid_from": "",
+   "valid_until": ""
+  },
+  {
+   "content_time": "",
+   "created": "2026-11-01T09:00:00Z",
+   "date": "",
+   "domain": "work/search",
+   "id": "person:maya",
+   "one_liner": "",
+   "props": {},
+   "summary": "",
+   "tags": [],
+   "title": "Maya",
+   "type": "Person",
+   "valid_from": "",
+   "valid_until": ""
+  },
+  {
+   "content_time": "",
+   "created": "2026-11-01T09:00:00Z",
+   "date": "",
+   "domain": "work/search",
+   "id": "record:document",
+   "one_liner": "",
+   "props": {},
+   "summary": "",
+   "tags": [],
+   "title": "A node kind that folds onto the document folder",
+   "type": "document",
+   "valid_from": "",
+   "valid_until": ""
+  }
+ ]
+}

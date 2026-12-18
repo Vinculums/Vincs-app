@@ -1,0 +1,102 @@
+{
+  "id": "codex",
+  "label": "Codex",
+  "delivery": {
+    "kind": "file",
+    "format": "codex",
+    "file": "{name}.toml",
+    "scope_hint": ".codex/agents"
+  },
+  "fields": {
+    "model": {
+      "key": "model",
+      "map": null,
+      "state": "unverified",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md",
+      "verified": null
+    },
+    "effort": {
+      "key": "model_reasoning_effort",
+      "map": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
+      },
+      "state": "unverified",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md https://learn.chatgpt.com/docs/config-file/config-reference.md",
+      "verified": null,
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ]
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md: no turn or step field in the subagent file or config reference",
+      "verified": null
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md: a subagent file has no per agent tool list and cannot override mcp_servers",
+      "verified": null
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md: built in tool names not documented",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md: MCP tool name form not documented",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "the name the user gave the server in codex mcp add",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md: sandbox_mode comes from the parent session",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md: approval_policy cannot be overridden in a subagent file",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://learn.chatgpt.com/docs/config-file/config-reference.md: hooks are global in config.toml; per agent hooks not documented",
+      "verified": null
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents.md: subagents start on explicit request; agents.enabled is global",
+      "verified": null
+    }
+  }
+}

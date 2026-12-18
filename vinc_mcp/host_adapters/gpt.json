@@ -1,0 +1,87 @@
+{
+  "id": "gpt",
+  "label": "ChatGPT",
+  "delivery": {
+    "kind": "paste",
+    "format": "gpt"
+  },
+  "fields": {
+    "model": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "effort": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format gpt",
+      "verified": null
+    }
+  }
+}

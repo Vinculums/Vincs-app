@@ -1,0 +1,66 @@
+{
+  "vocabulary_pack": 1,
+  "name": "project-operations",
+  "description": "Person-only decision words of the Vinc project's own operations, moved out of the shared write check.",
+  "vocabulary": {
+    "decision_words": {
+      "keyframe_sign_off": [
+        "sign-off",
+        "sign off",
+        "keyframe"
+      ],
+      "design_acceptance": [
+        "accept",
+        "approv"
+      ],
+      "merge_scope": [
+        "scope"
+      ],
+      "public_promise": [
+        "promise"
+      ],
+      "publish_book": [
+        "publish"
+      ],
+      "book_argument": [
+        "book argument"
+      ],
+      "wave_approval": [
+        "wave",
+        "approv"
+      ],
+      "ratify_schema": [
+        "ratif",
+        "approv"
+      ],
+      "metric_ratification": [
+        "ratif",
+        "approv"
+      ],
+      "pk_namespacing_migration": [
+        "migration"
+      ],
+      "state_change": [
+        "state chang",
+        "terraform apply",
+        "apply the plan"
+      ],
+      "cloud_command": [
+        "cloud",
+        "az command",
+        "replica",
+        "container app"
+      ],
+      "bo_operator_step_up": [
+        "step-up",
+        "/bo"
+      ],
+      "estimate_assumptions": [
+        "assumption"
+      ],
+      "choose_name": [
+        "name"
+      ]
+    }
+  }
+}

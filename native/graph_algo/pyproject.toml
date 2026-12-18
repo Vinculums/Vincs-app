@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "vinc-graph-algo"
+version = "0.1.0"
+description = "Native Leiden for the Vinc graph_algo module"
+requires-python = ">=3.11"
+license = { text = "FSL-1.1-ALv2" }
+
+[tool.maturin]
+module-name = "vinc_graph_algo"
+features = ["python", "pyo3/extension-module"]

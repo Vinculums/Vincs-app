@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 파비콘 — 여태 없어서 vincs.io/app/ 탭에 브라우저 기본 지구본이 떴다(실측).
+         실체는 public/favicon.svg 이고 Vite 가 dist 루트로 복사하면서 이 절대경로에
+         base 를 접두한다: 웹 빌드(VITE_BASE=/app/) → /app/favicon.svg,
+         셸 빌드(base "/") → /favicon.svg. 두 빌드가 각자 자기 자산을 가리킨다.
+         정본은 scripts/design/assets/logo/vinc-mark-favicon.svg(판 없는 네 조각 마크, 다크 탭에선 다크 색) 이고
+         sync_out.py 가 여기로 나른다(각인 대조는 --check). **손으로 고치지 말 것** —
+         예전엔 "수기 동기, 로고가 바뀌면 두 곳을 함께 갱신할 것"이라고 적혀 있었고,
+         그 방식이 로고 교체를 44곳짜리 일로 만들었다. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Vinc · A knowledge graph you share with AI</title>
+  </head>
+  <body>
+    <!-- 커스텀 타이틀바(데스크탑 셸 전용 · decorations:false 프레임리스). 웹/브라우저 dev 는
+         [data-shell] 미부여로 숨김. 드래그=data-tauri-drag-region, 창제어=main.ts 배선. -->
+    <div id="titlebar" data-tauri-drag-region>
+      <!-- 로고는 여기 하나뿐이다. 예전엔 상단 바(#brand)에 있었는데, 타이틀바가
+           바로 위에 있어 창 좌상단에 마크와 이름이 두 번 나왔다. 웹 빌드는 이 줄이
+           없고 공홈 GNB 가 로고를 들고 있으므로, 어느 표면에서도 한 번만 나온다. -->
+      <span class="tb-title" data-tauri-drag-region>
+        <span class="brand-logo" role="img" aria-label="Vinc"></span>
+        <span>Vinc</span>
+      </span>
+      <div class="tb-controls">
+        <button class="tb-btn" id="tb-min" type="button" aria-label="Minimize">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8" stroke="currentColor" stroke-width="1"/></svg></button>
+        <button class="tb-btn" id="tb-max" type="button" aria-label="Maximize">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.2" y="1.2" width="7.6" height="7.6" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+        <button class="tb-btn tb-close" id="tb-close" type="button" aria-label="Close">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.1"/></svg></button>
+      </div>
+    </div>
+    <!-- 공홈 GNB는 웹 빌드(data-skin=web)에서만 main.ts가 공유 /assets/gnb.js 를 런타임 주입한다.
+         데스크탑 셸에선 미주입 → 앱 크롬(좌측 레일)만. (단일 소스: Vinc-homepage/site/assets/gnb.js) -->
+    <!-- 셸은 종 레일 + 문서 트리 + 표면이다. 좌측 문서 트리(LNB)는 그리드 열이라
+         열릴 때 표면이 좁아진다. 문서 내용 패널은 표면과 같은 칸 위에 떠서
+         지도를 좁히지 않는다. 상단 바에는 검색 카드와 보기 카드가 선다. -->
+    <div id="shell">
+      <aside id="lnb" aria-label="Navigation">
+        <div class="lnb-top" id="lnb-top">
+          <div class="tb-space" id="tb-space"></div>
+          <button class="tb-icon" id="tb-shell-toggle" type="button" aria-controls="lnb"></button>
+        </div>
+        <div class="lnb-area lnb-agents-area">
+          <button class="rail-btn lnb-home-row" id="lnb-home-row" type="button"></button>
+          <button class="rail-btn lnb-agents-row" id="lnb-agents-row" type="button"></button>
+        </div>
+        <div class="lnb-area lnb-view" id="lnb-view">
+          <div class="lnb-view-head">
+            <span class="lnb-view-label" id="lnb-view-label"></span>
+            <div class="tb-switch" id="tb-switch" role="group">
+              <button class="tb-seg" id="tb-to-docs" type="button" data-mode="docs" aria-pressed="false"></button>
+              <button class="tb-seg" id="tb-to-graph" type="button" data-mode="graph" aria-pressed="false"></button>
+            </div>
+          </div>
+          <button class="tb-icon lnb-topics-mini" id="lnb-topics-mini" type="button" aria-controls="lnb"></button>
+          <div class="lnb-head" id="lnb-head"></div>
+          <div class="lnb-body" id="lnb-body"></div>
+        </div>
+        <div class="lnb-foot" id="lnb-foot">
+          <button class="rail-btn rail-settings" id="rail-settings" type="button"
+                  aria-haspopup="dialog">
+            <span id="rail-settings-badge" class="rail-n" hidden></span>
+          </button>
+        </div>
+      </aside>
+      <header id="topbar">
+          <div class="tb-find" id="tb-find">
+            <div id="tb-search" data-mode="find">
+              <button class="tb-mode" id="tb-mode" type="button"
+                      aria-haspopup="menu" aria-expanded="false" aria-controls="tb-modemenu">
+                <span class="tb-sicon" aria-hidden="true"></span>
+                <span class="tb-mode-label" id="tb-mode-label"></span>
+                <span class="tb-caret" aria-hidden="true"></span>
+              </button>
+              <input id="tb-q" type="search" autocomplete="off" spellcheck="false"
+                     role="combobox" aria-expanded="false" aria-controls="tb-results" />
+              <span class="tb-kbd" id="tb-kbd"></span>
+              <div class="tb-modemenu" id="tb-modemenu" role="menu" hidden></div>
+              <div id="tb-results" role="listbox" hidden></div>
+              <div id="tb-chat" hidden></div>
+            </div>
+          </div>
+      </header>
+      <!-- 문서 내용 패널은 LNB 같은 별도 열이었다가 다시 표면 위 카드로 돌아왔다.
+           지도와 같은 그리드 칸을 차지하므로 문서를 열어도 지도 폭은 그대로다.
+           내용은 표면이 채운다(View 가 자기 상세를 여기로 옮겨 심는다). -->
+      <!-- 머리는 **셸**이 갖고 본문만 표면이 채운다. 그래서 라우터가 표면을 갈아끼울
+           때 비우는 것도 본문뿐이다(머리가 함께 지워지면 접기 손잡이가 사라진다). -->
+      <!-- 클리핑 칸 — 패널이 접힐 때 **왼쪽으로 미끄러져 나가는데**, 그 이동은 자기
+           그리드 칸을 넘어가므로 클립해 주는 부모가 없으면 LNB 위를 지나간다(실측 버그).
+           칸은 표면과 같은 자리를 차지하되 `pointer-events: none` 이라 지도 조작을
+           막지 않는다 — 클릭을 받는 것은 안의 패널뿐이다. -->
+      <div id="docpane-slot">
+      <aside id="docpane" aria-label="Document" hidden>
+        <!-- 머리에 이름표는 없다(발주자 지시 2026-08-05). 열 안의 층이 이미 자기
+             이름을 말하고(`노드 상세`·`문서`), 그 위에 `문서 내용`을 한 줄 더 두면
+             같은 자리에서 두 번 자기소개를 하는 셈이었다. 머리가 남는 이유는 접기
+             손잡이와 LNB 머리와의 높이 정렬뿐이다. 열 이름은 `aria-label` 이 든다. -->
+        <div class="pane-body" id="docpane-body"></div>
+      </aside>
+      </div>
+      <main id="surface" aria-live="polite"></main>
+      <!-- 설정은 여기 마크업이 없다. 도구·GRAPH.md 와 같은 시트(`openSheet`, size
+           "panel")로 열린다(main.ts `rail-settings`). -->
+      <div id="palette" hidden></div>
+      <nav id="bbar" class="bbar">
+        <button class="bb-btn" id="bb-nav" type="button" aria-controls="lnb" aria-expanded="false"></button>
+        <button class="bb-btn" id="bb-agents" type="button"></button>
+        <div class="tb-switch bb-switch" id="bb-switch" role="group">
+          <button class="tb-seg" id="bb-to-docs" type="button" data-mode="docs" aria-pressed="false"></button>
+          <button class="tb-seg" id="bb-to-graph" type="button" data-mode="graph" aria-pressed="false"></button>
+        </div>
+        <button class="bb-btn" id="bb-search" type="button" aria-controls="tb-q"></button>
+      </nav>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+[
+  {
+    "type": "command_success",
+    "required": null,
+    "args": [
+      {
+        "name": "command",
+        "shape": "text",
+        "max": 4096
+      },
+      {
+        "name": "repos",
+        "shape": "repos"
+      }
+    ]
+  },
+  {
+    "type": "forbidden_actions",
+    "required": null,
+    "args": [
+      {
+        "name": "actions",
+        "shape": "actions"
+      }
+    ]
+  },
+  {
+    "type": "rendered_copy",
+    "required": null,
+    "args": [
+      {
+        "name": "rules",
+        "shape": "rules"
+      }
+    ]
+  },
+  {
+    "type": "record_cited",
+    "required": null,
+    "args": []
+  },
+  {
+    "type": "measurement_threshold",
+    "required": null,
+    "args": [
+      {
+        "name": "measure",
+        "shape": "text",
+        "pattern": "^[a-z][a-z0-9_.-]{0,63}$"
+      },
+      {
+        "name": "op",
+        "shape": "choice",
+        "choices": [
+          ">=",
+          "<=",
+          ">",
+          "<",
+          "=="
+        ]
+      },
+      {
+        "name": "value",
+        "shape": "number"
+      }
+    ]
+  },
+  {
+    "type": "approval_recorded",
+    "required": null,
+    "args": [
+      {
+        "name": "step",
+        "shape": "text",
+        "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+      }
+    ]
+  },
+  {
+    "type": "person_only",
+    "required": "interrupt",
+    "args": []
+  },
+  {
+    "type": "side_effect_evidence",
+    "required": "block",
+    "args": []
+  },
+  {
+    "type": "handoff_manifest",
+    "required": "block",
+    "args": []
+  }
+]

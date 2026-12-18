@@ -1,0 +1,37 @@
+[
+  {
+    "file": "vinc-pack-physics.vincpack",
+    "title": "Physics: Foundations to Frontiers",
+    "description": "A curated physics knowledge graph: Newtonian, Lagrangian, and Hamiltonian mechanics through quantum field theory, AdS/CFT, the black-hole information problem, and today's quantum-gravity frontiers. Includes condensed matter and nonequilibrium statistical physics, plus cross-domain bridges into economics (econophysics) and music (symmetry and counterpoint). Full English notes on every concept.",
+    "dominantDomain": "physics",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "vinc-pack-math.vincpack",
+    "title": "Mathematics: Foundations to Langlands",
+    "description": "A curated mathematics knowledge graph: set theory, analysis, algebra, geometry, probability, and complexity, extended to algebraic geometry, the Langlands program, number theory, and combinatorics. Rich bridge notes connect functional analysis to quantum mechanics, modular forms to string theory, and mathematics to economics and art. Full English notes on every concept.",
+    "dominantDomain": "math",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "vinc-pack-economics.vincpack",
+    "title": "Economics: Micro to Econometrics",
+    "description": "A curated economics knowledge graph: micro and macro foundations, game theory, behavioral and neuroeconomics, economic history, crises, financial engineering, and modern econometrics (causal inference, IV/DID/RDD). Bridged to statistical mechanics and probability for a genuinely cross-domain view. Full English notes on every concept.",
+    "dominantDomain": "economics",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "vinc-pack-art.vincpack",
+    "title": "Art: Aesthetics, Traditions, and Artists",
+    "description": "A curated art knowledge graph: aesthetics and philosophy of art, neuroaesthetics, music, visual art and literature foundations, non-western total-art traditions (Natya Shastra, noh, jingju), and 13 artist profiles from Bach and Hokusai to Frida Kahlo and Zaha Hadid, linked by influence ties. Full English notes on every concept.",
+    "dominantDomain": "art",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "file": "agents/default-agents.json",
+    "title": "Default Agents",
+    "description": "Three agents and five procedures every space starts with. The Maker does the work in one loop, the Checker verifies it without the Maker's context, and the Curator records a report into the graph. The know-how lives in procedures: record in the graph, keep the graph honest, research from measurement, curate documents, review claims. Add a procedure, not an agent, when your space needs more. Fill reads, gates and paths with your own.",
+    "dominantDomain": "agent",
+    "license": "CC-BY-4.0"
+  }
+]

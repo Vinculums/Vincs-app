@@ -1,0 +1,36 @@
+{
+  "name": "@vinc/openclaw-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "homepage": "https://vincs.io/docs/mcp/",
+  "repository": "https://github.com/Vinculums/Vincs-app",
+  "bugs": {
+    "url": "https://github.com/Vinculums/Vincs-app/issues"
+  },
+  "type": "module",
+  "description": "OpenClaw memory slot and corpus supplement backed by the Vinc account graph (read only).",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "files": [
+    "src/index.ts",
+    "src/memory.ts",
+    "src/supplement.ts",
+    "openclaw.plugin.json",
+    "GUIDE.md"
+  ],
+  "openclaw": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test src/supplement.test.ts src/memory.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.0"
+  }
+}

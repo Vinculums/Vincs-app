@@ -1,0 +1,87 @@
+{
+  "id": "mcp",
+  "label": "MCP connection settings",
+  "delivery": {
+    "kind": "read",
+    "format": "mcp"
+  },
+  "fields": {
+    "model": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "effort": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format mcp",
+      "verified": null
+    }
+  }
+}

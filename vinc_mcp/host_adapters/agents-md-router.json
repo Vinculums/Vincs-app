@@ -1,0 +1,88 @@
+{
+  "id": "agents-md-router",
+  "label": "AGENTS.md router",
+  "delivery": {
+    "kind": "read",
+    "format": "agents-md-router",
+    "file": "AGENTS.md"
+  },
+  "fields": {
+    "model": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "effort": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "tools_deny": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "vinc role export --format agents-md-router",
+      "verified": null
+    }
+  }
+}

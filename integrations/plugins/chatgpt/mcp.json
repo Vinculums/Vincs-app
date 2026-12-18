@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "vinc": {
+      "type": "streamable-http",
+      "url": "https://mcp.vincs.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.vincs.io/authorize",
+            "tokenUrl": "https://mcp.vincs.io/token",
+            "registrationUrl": "https://mcp.vincs.io/register",
+            "authorizationServerBase": "https://mcp.vincs.io",
+            "resource": "https://mcp.vincs.io/mcp",
+            "baseScopes": [
+              "offline_access"
+            ],
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "note": "허브 topic-conversion 의 stage·status·release 가 200 으로 돌려줄 수 있는 status 전량과 409 로만 나가는 거절 status. Vinc tests/core/test_topic_conversion_status_contract.py 가 api/topic_conversion*.py 와, Vinc-homepage account/test/hub_conversion_statuses.test.ts 가 계정 progress() 와 대조한다. 허브에 status 를 더하거나 빼면 이 파일을 고치고 같은 내용을 Vinc-homepage account/test/hub-conversion-statuses.json 에 복사한다.",
+  "statuses": [
+    "active",
+    "cancelled",
+    "creating_target_keys",
+    "durability_pending",
+    "graph_committed",
+    "pending",
+    "prepared",
+    "resume_required",
+    "retiring_source_keys",
+    "rewiring",
+    "verifying"
+  ],
+  "refused": [
+    "blocked"
+  ]
+}

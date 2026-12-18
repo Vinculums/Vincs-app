@@ -1,0 +1,79 @@
+{
+  "bodies": {
+    "default": [
+      "body"
+    ],
+    "per_label": {
+      "Document": [
+        "text"
+      ]
+    }
+  },
+  "codec": "markdown",
+  "embeddings": {},
+  "files": {
+    "Document/Guide.md": {
+      "crc": 3551194203,
+      "len": 123
+    },
+    "Document/empty.md": {
+      "crc": 3264111995,
+      "len": 88
+    },
+    "Document/guide-a3f0a935.md": {
+      "crc": 3351679317,
+      "len": 490
+    },
+    "Person/maya.md": {
+      "crc": 1824464649,
+      "len": 159
+    },
+    "concept/Hybrid Search.md": {
+      "crc": 1327766010,
+      "len": 166
+    },
+    "concept/_con.md": {
+      "crc": 2148206621,
+      "len": 219
+    },
+    "concept/hybrid search-ec8093f7.md": {
+      "crc": 3021391978,
+      "len": 680
+    },
+    "concept/지식-그래프.md": {
+      "crc": 1575962085,
+      "len": 173
+    },
+    "decision/use a_b_c_.md": {
+      "crc": 3948841696,
+      "len": 377
+    },
+    "document_/document.md": {
+      "crc": 2377184958,
+      "len": 220
+    },
+    "vinc-export.json": {
+      "crc": 2651003375,
+      "len": 121
+    }
+  },
+  "format": 1,
+  "learned": {
+    "folded_keys": [],
+    "keys": {
+      "Document": "doc_id",
+      "Person": "id",
+      "concept": "id",
+      "decision": "id",
+      "document_": "id"
+    },
+    "raw_files": [
+      "vinc-export.json"
+    ],
+    "rel_types": [
+      "about",
+      "relates_to",
+      "wrote"
+    ]
+  }
+}

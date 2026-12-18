@@ -1,0 +1,7 @@
+id:ID,:LABEL,name,h_index:int,score:float,active:boolean,aliases:string[],org_type
+p1,Person;Reviewer,Ana Souza,44,0.85,true,AS;Ana,
+p2,Person,Ben Okafor,14,0.4,false,,
+p1,Person,Ana Duplicate,99,1.0,true,,
+o1,Organization,KAIST,,,,,university
+pap1,Paper,Graph Survey,,,,, 
+pap2,Paper,Graph Followup,,,,, 

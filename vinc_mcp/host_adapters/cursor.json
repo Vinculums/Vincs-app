@@ -1,0 +1,94 @@
+{
+  "id": "cursor",
+  "label": "Grok Build (Cursor)",
+  "delivery": {
+    "kind": "file",
+    "format": "cursor",
+    "file": "{name}.md",
+    "scope_hint": ".cursor/agents, .grok/agents"
+  },
+  "fields": {
+    "model": {
+      "key": "model",
+      "map": null,
+      "state": "unverified",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: model is inherit or a model id such as claude-opus-5 or composer-2.5",
+      "verified": null
+    },
+    "effort": {
+      "key": "model",
+      "map": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "max": "max"
+      },
+      "state": "unverified",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: no effort field; effort is an option in the model string, as <model>[effort=<v>], options written [k=v,...]",
+      "verified": null
+    },
+    "limits": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: no turn or step limit field",
+      "verified": null
+    },
+    "tools_deny": {
+      "key": "readonly",
+      "map": null,
+      "state": "unverified",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: readonly true blocks file edits and state changing shell commands; no tools allow or deny list, subagents inherit every tool including MCP",
+      "verified": null
+    },
+    "builtin_tools": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: built in tool names not documented",
+      "verified": null
+    },
+    "mcp_name": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: MCP tool name form not documented",
+      "verified": null
+    },
+    "vinc_servers": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "the server name the user gave Vinc in ~/.cursor/mcp.json or the Grok Build MCP settings",
+      "verified": null
+    },
+    "isolation": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: no isolation field; a separate copy is asked for in the prompt",
+      "verified": null
+    },
+    "approval": {
+      "key": null,
+      "map": null,
+      "state": "none",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: no approval field besides readonly",
+      "verified": null
+    },
+    "hooks": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: no frontmatter hooks; hooks are global only",
+      "verified": null
+    },
+    "delegate": {
+      "key": null,
+      "map": null,
+      "state": "text_only",
+      "source": "https://docs.grok.com/build/agents-window/subagents.md: the Task tool starts subagents; is_background runs one in the background",
+      "verified": null
+    }
+  }
+}

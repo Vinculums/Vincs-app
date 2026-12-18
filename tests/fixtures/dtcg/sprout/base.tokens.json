@@ -1,0 +1,23 @@
+{
+  "color": {
+    "$type": "color",
+    "leaf":  { "600": { "$value": { "colorSpace": "srgb", "components": [0.18, 0.49, 0.196], "hex": "#2E7D32" } },
+               "300": { "$value": { "colorSpace": "srgb", "components": [0.506, 0.78, 0.518], "hex": "#81C784" } },
+               "200": { "$value": { "colorSpace": "srgb", "components": [0.647, 0.839, 0.655], "hex": "#A5D6A7" } } },
+    "soil":  { "900": { "$value": { "colorSpace": "srgb", "components": [0.169, 0.129, 0.106], "hex": "#2B211B" } } },
+    "sand":  { "50":  { "$value": { "colorSpace": "srgb", "components": [0.98, 0.969, 0.949], "hex": "#FAF7F2" } } },
+    "water": { "500": { "$value": { "colorSpace": "srgb", "components": [0.118, 0.533, 0.898], "hex": "#1E88E5" } } },
+    "alert": { "600": { "$value": { "colorSpace": "srgb", "components": [0.902, 0.318, 0.0], "hex": "#E65100" } },
+               "800": { "$value": { "colorSpace": "srgb", "components": [0.749, 0.212, 0.047], "hex": "#BF360C" } },
+               "300": { "$value": { "colorSpace": "srgb", "components": [1.0, 0.718, 0.302], "hex": "#FFB74D" } } }
+  },
+  "space": { "$type": "dimension",
+             "1": { "$value": { "value": 4,  "unit": "px" } },
+             "2": { "$value": { "value": 8,  "unit": "px" } },
+             "4": { "$value": { "value": 16, "unit": "px" } },
+             "6": { "$value": { "value": 24, "unit": "px" } } },
+  "font-size": { "$type": "dimension",
+             "body":    { "$value": { "value": 16, "unit": "px" } },
+             "title":   { "$value": { "value": 20, "unit": "px" } },
+             "display": { "$value": { "value": 28, "unit": "px" } } }
+}

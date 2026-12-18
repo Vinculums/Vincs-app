@@ -1,0 +1,7 @@
+:START_ID,:END_ID,:TYPE,since:int,weight:float,role
+p1,o1,AFFILIATED_WITH,2019,,
+p1,o1,MEMBER_OF,2021,,
+p1,pap1,AUTHORED,,,first
+pap2,pap1,EXTENDS,,0.75,
+pap2,pap1,CITES,,0.5,
+p1,missing_id,AUTHORED,,,co-author

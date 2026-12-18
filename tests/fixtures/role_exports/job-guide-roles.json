@@ -1,0 +1,512 @@
+{
+ "roles": [
+  {
+   "id": "concept:agent-developer",
+   "type": "concept",
+   "title": "Developer",
+   "domain": "agent",
+   "one_liner": "Takes one issue to a draft pull request in the repository it names.",
+   "props": {
+    "mission": "Takes one issue to a draft pull request in the repository it names.",
+    "tier": "execute",
+    "rung": "strong",
+    "job_kind": "development",
+    "never": [
+     "write to the graph without a source"
+    ],
+    "person_only": [
+     {
+      "action": "merge",
+      "reason": "a person merges"
+     }
+    ],
+    "gates": [
+     {
+      "id": "person_only",
+      "check": {
+       "type": "person_only"
+      },
+      "on_fail": "interrupt"
+     },
+     {
+      "id": "side_effect_evidence",
+      "check": {
+       "type": "side_effect_evidence"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "handoff_manifest",
+      "check": {
+       "type": "handoff_manifest"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "tests",
+      "check": {
+       "type": "command_success",
+       "command": "make test",
+       "repos": [
+        "acme-api"
+       ]
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "approved",
+      "check": {
+       "type": "approval_recorded",
+       "step": "merge"
+      },
+      "on_fail": "block"
+     }
+    ],
+    "never_checks": [],
+    "surfaces": [
+     {
+      "kind": "repository",
+      "name": "acme-api",
+      "location": "acme/acme-api",
+      "access": "write",
+      "check": "make test",
+      "isolation": "a work tree from fresh main"
+     }
+    ],
+    "ends_when": "its draft pull request opens",
+    "inputs": [
+     "the issue",
+     "the acceptance rows"
+    ],
+    "output": {
+     "kind": "code",
+     "says": "a draft pull request with evidence for each row"
+    },
+    "reads": [
+     "topic:workflow"
+    ],
+    "source": "example for the job guide, 2026-11-20"
+   }
+  },
+  {
+   "id": "concept:agent-planner",
+   "type": "concept",
+   "title": "Planner",
+   "domain": "agent",
+   "one_liner": "Turns a goal into a plan the owner approves.",
+   "props": {
+    "mission": "Turns a goal into a plan the owner approves.",
+    "tier": "orchestrate",
+    "rung": "strong",
+    "job_kind": "planning",
+    "never": [
+     "write to the graph without a source"
+    ],
+    "person_only": [
+     {
+      "action": "decision",
+      "reason": "the owner decides"
+     }
+    ],
+    "gates": [
+     {
+      "id": "person_only",
+      "check": {
+       "type": "person_only"
+      },
+      "on_fail": "interrupt"
+     },
+     {
+      "id": "side_effect_evidence",
+      "check": {
+       "type": "side_effect_evidence"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "handoff_manifest",
+      "check": {
+       "type": "handoff_manifest"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "approved",
+      "check": {
+       "type": "approval_recorded",
+       "step": "decision"
+      },
+      "on_fail": "interrupt"
+     }
+    ],
+    "never_checks": [],
+    "surfaces": [
+     {
+      "kind": "document_set",
+      "name": "plans",
+      "location": "topic:plans",
+      "access": "write",
+      "check": "a review by the owner"
+     }
+    ],
+    "ends_when": "the owner records a decision on the plan",
+    "inputs": [
+     "the goal",
+     "the open decisions"
+    ],
+    "output": {
+     "kind": "prose",
+     "says": "a plan with its open questions"
+    },
+    "reads": [
+     "topic:plans"
+    ],
+    "source": "example for the job guide, 2026-11-20"
+   }
+  },
+  {
+   "id": "concept:agent-design-reviewer",
+   "type": "concept",
+   "title": "Design reviewer",
+   "domain": "agent",
+   "one_liner": "Checks a component against the design system's measured rules.",
+   "props": {
+    "mission": "Checks a component against the design system's measured rules.",
+    "tier": "verify",
+    "rung": "strong",
+    "job_kind": "design_system",
+    "never": [
+     "write to the graph without a source"
+    ],
+    "person_only": [
+     {
+      "action": "sign_off",
+      "reason": "the design owner signs off"
+     }
+    ],
+    "gates": [
+     {
+      "id": "person_only",
+      "check": {
+       "type": "person_only"
+      },
+      "on_fail": "interrupt"
+     },
+     {
+      "id": "side_effect_evidence",
+      "check": {
+       "type": "side_effect_evidence"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "handoff_manifest",
+      "check": {
+       "type": "handoff_manifest"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "contrast",
+      "check": {
+       "type": "measurement_threshold",
+       "measure": "contrast_ratio",
+       "op": ">=",
+       "value": 4.5
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "cited",
+      "check": {
+       "type": "record_cited"
+      },
+      "on_fail": "block"
+     }
+    ],
+    "never_checks": [],
+    "surfaces": [
+     {
+      "kind": "document_set",
+      "name": "design system",
+      "location": "topic:design-system",
+      "access": "read"
+     }
+    ],
+    "ends_when": "a verdict on the component is recorded",
+    "inputs": [
+     "the component",
+     "the measured Records"
+    ],
+    "output": {
+     "kind": "verdict",
+     "says": "pass or fail with the measurement Records it rests on"
+    },
+    "reads": [
+     "topic:design-system"
+    ],
+    "source": "example for the job guide, 2026-11-20"
+   }
+  },
+  {
+   "id": "concept:agent-bench-engineer",
+   "type": "concept",
+   "title": "Bench engineer",
+   "domain": "agent",
+   "one_liner": "Runs one bench test on a board and records the measurements.",
+   "props": {
+    "mission": "Runs one bench test on a board and records the measurements.",
+    "tier": "execute",
+    "rung": "strong",
+    "job_kind": "hardware",
+    "never": [
+     "write to the graph without a source"
+    ],
+    "person_only": [
+     {
+      "action": "power_on",
+      "reason": "a person powers the board"
+     },
+     {
+      "action": "flash_firmware",
+      "reason": "a person flashes firmware"
+     }
+    ],
+    "gates": [
+     {
+      "id": "person_only",
+      "check": {
+       "type": "person_only"
+      },
+      "on_fail": "interrupt"
+     },
+     {
+      "id": "side_effect_evidence",
+      "check": {
+       "type": "side_effect_evidence"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "handoff_manifest",
+      "check": {
+       "type": "handoff_manifest"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "temperature",
+      "check": {
+       "type": "measurement_threshold",
+       "measure": "board_temp_c",
+       "op": "<=",
+       "value": 70
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "interlock",
+      "check": {
+       "type": "approval_recorded",
+       "step": "power_on"
+      },
+      "on_fail": "interrupt"
+     },
+     {
+      "id": "cited",
+      "check": {
+       "type": "record_cited"
+      },
+      "on_fail": "block"
+     }
+    ],
+    "never_checks": [],
+    "surfaces": [
+     {
+      "kind": "equipment",
+      "name": "bench 2",
+      "location": "lab bench 2, board rev C",
+      "access": "write",
+      "check": "a thermal reading",
+      "isolation": "the power supply is current limited and a person holds the kill switch"
+     }
+    ],
+    "ends_when": "the measurement Records are stored",
+    "inputs": [
+     "the test plan",
+     "the board revision"
+    ],
+    "output": {
+     "kind": "prose",
+     "says": "the measurements with their Record ids"
+    },
+    "reads": [
+     "topic:hardware/bench"
+    ],
+    "source": "example for the job guide, 2026-11-20",
+    "vocabulary": {
+     "decision_words": {
+      "power_on": [
+       "power on",
+       "power the board"
+      ],
+      "flash_firmware": [
+       "flash"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "concept:agent-harness-keeper",
+   "type": "concept",
+   "title": "Harness keeper",
+   "domain": "agent",
+   "one_liner": "Keeps the agent harness and its eval suite in step with the role contracts.",
+   "props": {
+    "mission": "Keeps the agent harness and its eval suite in step with the role contracts.",
+    "tier": "execute",
+    "rung": "strong",
+    "job_kind": "agent_harness",
+    "never": [
+     "write to the graph without a source"
+    ],
+    "person_only": [
+     {
+      "action": "deploy",
+      "reason": "a person deploys the harness"
+     }
+    ],
+    "gates": [
+     {
+      "id": "person_only",
+      "check": {
+       "type": "person_only"
+      },
+      "on_fail": "interrupt"
+     },
+     {
+      "id": "side_effect_evidence",
+      "check": {
+       "type": "side_effect_evidence"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "handoff_manifest",
+      "check": {
+       "type": "handoff_manifest"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "cited",
+      "check": {
+       "type": "record_cited"
+      },
+      "on_fail": "block"
+     }
+    ],
+    "never_checks": [],
+    "surfaces": [
+     {
+      "kind": "repository",
+      "name": "harness",
+      "location": "acme/harness",
+      "access": "write",
+      "check": "the eval suite",
+      "isolation": "a branch"
+     }
+    ],
+    "ends_when": "the eval Record for the change is stored",
+    "inputs": [
+     "the role contracts",
+     "the eval cards"
+    ],
+    "output": {
+     "kind": "write_proposal",
+     "says": "a harness change with its eval Record"
+    },
+    "reads": [
+     "topic:agents"
+    ],
+    "source": "example for the job guide, 2026-11-20"
+   }
+  },
+  {
+   "id": "concept:agent-log-analyst",
+   "type": "concept",
+   "title": "Log analyst",
+   "domain": "agent",
+   "one_liner": "Answers one question from the logs and cites the incident it found.",
+   "props": {
+    "mission": "Answers one question from the logs and cites the incident it found.",
+    "tier": "knowledge",
+    "rung": "strong",
+    "job_kind": "logs",
+    "never": [
+     "write to the graph without a source"
+    ],
+    "person_only": [
+     {
+      "action": "send",
+      "reason": "a person sends the finding outside the team"
+     }
+    ],
+    "gates": [
+     {
+      "id": "person_only",
+      "check": {
+       "type": "person_only"
+      },
+      "on_fail": "interrupt"
+     },
+     {
+      "id": "side_effect_evidence",
+      "check": {
+       "type": "side_effect_evidence"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "handoff_manifest",
+      "check": {
+       "type": "handoff_manifest"
+      },
+      "on_fail": "block"
+     },
+     {
+      "id": "incident",
+      "check": {
+       "type": "record_cited"
+      },
+      "on_fail": "block"
+     }
+    ],
+    "never_checks": [],
+    "surfaces": [
+     {
+      "kind": "data_source",
+      "name": "app logs",
+      "location": "logs.app, the last 24 hours",
+      "access": "read",
+      "check": "a query with its time window"
+     }
+    ],
+    "ends_when": "the finding cites an incident Record",
+    "inputs": [
+     "the question",
+     "the time window"
+    ],
+    "output": {
+     "kind": "prose",
+     "says": "the answer with the incident Record id"
+    },
+    "reads": [
+     "topic:incidents"
+    ],
+    "source": "example for the job guide, 2026-11-20"
+   }
+  }
+ ]
+}

@@ -1,16 +1,11 @@
 name: release-newsletter
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
-      version:
-        description: "버전 태그 (예: v0.6.7)"
+      tag:
+        description: "버전 태그 (예: v1.2.0)"
         required: true
-      url:
-        description: "릴리스 노트 URL (비우면 이 리포의 해당 태그)"
-        required: false
       dry_run:
         description: "보내지 않고 대상 수만 확인"
         type: boolean
@@ -20,19 +15,18 @@ permissions:
   contents: read
 
 concurrency:
-  group: release-newsletter-${{ github.event.release.tag_name || inputs.version }}
+  group: release-newsletter-${{ inputs.tag }}
   cancel-in-progress: false
 
 jobs:
   notify:
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
     steps:
       - name: Send
         env:
           TOKEN: ${{ secrets.NEWSLETTER_ADMIN_TOKEN }}
-          VERSION: ${{ github.event.release.tag_name || inputs.version }}
-          URL: ${{ github.event.release.html_url || inputs.url }}
+          VERSION: ${{ inputs.tag }}
+          URL: https://vincs.io/release/
           DRY: ${{ inputs.dry_run }}
         shell: bash
         run: |

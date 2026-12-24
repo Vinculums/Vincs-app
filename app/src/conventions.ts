@@ -18,10 +18,6 @@ function splitConventions(text: string): [string, string, string] | null {
 
 export const TYPES_REVIEW = "#home/types/review";
 
-export function openConventions() {
-  void import("./surfaces/settings").then((m) => m.openSettings("graphmd"));
-}
-
 export async function mountConventions(host: HTMLElement, sheet: { body: HTMLElement; foot: HTMLElement; close: () => void }) {
   const C = COPY.ui.conv;
   host.innerHTML = `<p class="hint">${C.loading}</p>`;

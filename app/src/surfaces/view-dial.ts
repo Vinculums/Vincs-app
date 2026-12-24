@@ -21,7 +21,6 @@ import { bridgeEnds, bridgesOf, classId, isWork, neighbours, type Nb } from "./v
 import { KINDS, allDaysOf, barDay, filterPopHTML, kindOf, legendPopHTML, outOfRange, placePop, timeHTML, when, type Theme, type TimePreset } from "./view-dial-pop";
 export { dialDataFrom } from "./view-dial-data";
 
-export const ONTOLOGY_DOCS_URL = "https://vincs.io/docs/ontology/";
 export const RANGE_DIM = 0.16;
 export const VBW = 1520, GX = 390, BX = 680, DX = 1040, SAT_X = 1340;
 export interface DialInput { nodes: readonly DialNodeIn[]; edges: readonly DialEdge[] }

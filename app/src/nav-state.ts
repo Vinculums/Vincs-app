@@ -128,9 +128,6 @@ export function needsDomain(e: Entry): boolean {
   return isNodeEntry(e) && !e.bridge && e.domain === undefined;
 }
 
-export const lnbEntry = (id: string): Entry =>
-  id.startsWith("topic:") ? { via: "lnb-topic", topic: id.slice(6) || null } : { via: "lnb-node", id };
-
 const CARD_VIAS: readonly string[] = ["card-link", "search"];
 
 function scopeFor(prev: NavState, domain: string | undefined, bridge?: boolean): string | null {

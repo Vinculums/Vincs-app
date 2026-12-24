@@ -3,7 +3,6 @@ import { esc } from "./components";
 import { icon } from "./icons";
 import { pushLayer } from "./keys";
 
-export const BAR_ORDER = ["bb-nav", "bb-agents", "bb-switch", "bb-search"];
 export const BAR_AGENTS = "#home/agents";
 export const BAR_NARROW = "(max-width: 900px)";
 

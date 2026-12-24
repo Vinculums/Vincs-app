@@ -1156,9 +1156,6 @@ class VincApp:
     def _query_embedding(self, text: str):
         return self.encoder.query_embedding(text)
 
-    def _encode_query(self, url: str, text: str, timeout: float):
-        return self.encoder.encode_query(url, text, timeout)
-
     def _claim_cold_retry(self) -> bool:
         return self.encoder.claim_cold_retry()
 
@@ -1900,9 +1897,6 @@ class VincApp:
 
     def _node_mirror_colbert(self, body) -> dict:
         return node_mirror.rebuild_colbert(body, **self._mirror_parts())
-
-    def _node_mirror_dense(self, body):
-        return node_mirror.rebuild_dense(body, **self._mirror_parts())
 
     def write_embed_apply(self, body):
         if embed_apply_paused():

@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 
-from api.export import build_files
 from store.vault import Manifest, VaultCodec, VaultError, VaultGraph, changed_files
 from store.vault.codec import MIRROR_PREFIX
 from store.vault.link import parse_link
@@ -35,12 +34,6 @@ def round_trip(graph: VaultGraph, manifest: Manifest | None = None, raw=None) ->
     decoded = VaultCodec().decode(files)
     assert decoded.report["skipped"] == [] and decoded.report["dangling"] == []
     return decoded.graph
-
-
-def legacy_files() -> dict[str, bytes]:
-    return build_files("user:local", "md", {"nodes": GRAPH["nodes"], "edges": GRAPH["edges"]},
-                       {"docs": GRAPH["docs"]},
-                       {"docs": [{"doc_id": d["doc_id"], "topic": d["topic"]} for d in GRAPH["docs"]]})
 
 
 def test_fixture_graph_round_trips_with_evidence_validity_mirrors_and_reserved_prop_names():

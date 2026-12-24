@@ -15,7 +15,6 @@ export type ViewPrefs = {
 
 
 export const dayOf = (ts: string): string => ts.slice(0, 10);
-export const utcDay = (t: Date): string => dayOf(t.toISOString());
 export function localStamp(t: Date | string): string {
   if (typeof t === "string" && t.length <= 10) return t;
   const d = typeof t === "string" ? new Date(t) : t;

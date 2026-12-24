@@ -7,8 +7,6 @@ import {
   type HubConnection,
 } from "./supplement.ts";
 
-// ── OpenClaw SDK 계약 (구조 미러) ────────────────────────────────────────────
-
 export type MemoryAudience =
   | { kind: "owner-private"; agentId: string }
   | { kind: "conversation"; agentId: string; sessionKey: string; sessionId: string };
@@ -75,8 +73,6 @@ export const PROVIDER_ID = "vinc";
 export const TOOL_NAMES = ["memory_search", "memory_get"] as const;
 const DEFAULT_RESULTS = 8;
 
-// ── 회수: brief + search ─────────────────────────────────────────────────────
-
 export type RecallHit = {
   path: string;
   title?: string;
@@ -142,8 +138,6 @@ export async function recall(
   }
   return hits.slice(0, limit);
 }
-
-// ── 슬롯 런타임 ──────────────────────────────────────────────────────────────
 
 function mayRead(authority: MemoryCallerAuthority, agentId: string): boolean {
   if (authority.kind === "operator") return true;
@@ -215,8 +209,6 @@ export function createVincMemoryProviderRuntime(
     },
   };
 }
-
-// ── 에이전트 도구 (읽기만) ───────────────────────────────────────────────────
 
 function text(value: string, details: unknown): PluginToolResult {
   return { content: [{ type: "text", text: value }], details };
@@ -291,8 +283,6 @@ export function createVincMemoryTools(
     },
   ];
 }
-
-// ── 프롬프트 절 ──────────────────────────────────────────────────────────────
 
 export function buildVincMemoryPrompt(params: MemoryPromptSectionParams): string[] {
   if (!params.availableTools.has("memory_search") && !params.availableTools.has("memory_get")) return [];

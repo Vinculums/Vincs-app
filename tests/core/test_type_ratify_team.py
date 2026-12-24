@@ -77,12 +77,6 @@ def test_an_api_key_origin_is_refused_and_leaves_no_concept(store):
     assert status_of(store, "affected_by_advisory", "edge") == "proposed"
 
 
-def arrive_edge(st, rel):
-    _write(st, [{"id": "concept:pkg-a", "type": "concept", "title": "a", "props": {"source": "test"}},
-                {"id": "concept:adv-b", "type": "concept", "title": "b", "props": {"source": "test"}}],
-           [{"from": "concept:pkg-a", "to": "concept:adv-b", "type": rel}], owner=TEAM, admin=True)
-
-
 def test_a_refused_decision_leaves_no_concept_and_says_executed_false(store):
     seeded(store, "affected_by_advisory", "edge")
     status, res = app_ratify(store, "affected_by_advisory", origin="missing")

@@ -710,12 +710,6 @@ def stored_theirs() -> dict:
                                       {"id": "concept:theirs", "type": "concept", "title": "TC"}], "edges": []}
 
 
-def _erase_some(store):
-    done = [graph_edit.delete_edge("record:s3", "relates_to", "record:s4", owner=OWNER, store=store),
-            graph_edit.delete_edge("record:s7", "attaches_to", "concept:s0", owner=OWNER, store=store)]
-    return done
-
-
 @pytest.mark.parametrize("seed", seeds(8))
 @pytest.mark.parametrize("stamp_edges", [True, False])
 @pytest.mark.parametrize("clock", ["frozen", "moving"])

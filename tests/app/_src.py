@@ -318,16 +318,3 @@ def func(src: str, name: str) -> str:
         f"(줄 {sorted(src.count(chr(10), 0, a) + 1 for a, _ in hits)}). braced() 에 머리글을 주어 하나를 고른다")
     a, b = hits.pop()
     return src[a:b]
-
-
-def css_rule(css: str, selector: str) -> str:
-    m = re.search(r"(?m)^" + re.escape(selector) + r" \{[^}]*\}", css)
-    assert m, f"{_where(css)} 에 {selector} 규칙이 없다. {_HINT}"
-    return m.group(0)
-
-
-def css_block(css: str, prelude: str) -> str:
-    a = at(css, prelude)
-    i = css.find("{", a)
-    assert i >= 0, f"{_where(css)} 의 {prelude!r} 뒤에 여는 중괄호가 없다"
-    return css[i + 1:_match(css, i, "{", "}", css=True)]

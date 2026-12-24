@@ -786,10 +786,6 @@ def _mirror_validity(store, ids, *, owner: str | None = None) -> dict:
             for nid, d in docs.items() if d in meta}
 
 
-def _current_visible(valid_from, valid_until) -> bool:
-    return temporal.interval_visible(valid_from, valid_until, mode="current")
-
-
 def _row_doc_id(r: dict) -> str:
     rid = str(r.get("id") or "")
     return str(r.get("doc_id") or (rid.rsplit("#", 1)[0] if "#" in rid else ""))

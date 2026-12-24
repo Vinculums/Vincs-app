@@ -14,7 +14,6 @@ MANIFEST = os.path.join(ROOT, "scripts", "graph-refs.json")
 _DEFAULT_SCAN_EXT = (".py", ".ts", ".tsx", ".js", ".jsx", ".rs",
                      ".go", ".java", ".kt", ".swift", ".c", ".h", ".cpp", ".hpp",
                      ".cc", ".cxx", ".ino", ".m", ".mm", ".md", ".yml", ".yaml", ".tf")
-SCAN_EXT = _DEFAULT_SCAN_EXT
 _REPORTABLE_EXT = frozenset(_DEFAULT_SCAN_EXT) | {
     ".mjs", ".cjs", ".rb", ".php", ".cs", ".scala", ".sh", ".bash", ".zsh", ".ps1",
     ".lua", ".dart", ".vue", ".svelte", ".sql", ".proto", ".gradle", ".groovy", ".r",

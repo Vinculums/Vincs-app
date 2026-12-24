@@ -16,14 +16,12 @@ from vinc_mcp.bridge import Bridge
 A = "community:0191f0aa-1111-7abc-8def-0123456789ab"
 USER = "0191f0aa-3333-7abc-8def-0123456789ab"
 POST = "0191f0aa-5555-7abc-8def-0123456789ab"
-REPLY = "0191f0aa-6666-7abc-8def-0123456789ab"
 MUTATION = "0191f0aa-9999-7abc-8def-0123456789ab"
 SEED = bytes(range(32))
 UNIFIED_ONLY = "This action works in the unified public community only."
 
 WRITE_ROUTE = ("/internal/mcp/community", "community-write", 30,
                ("sub", "community", "action", "payload", "client_name", "channel", "scope"))
-READ_ROUTE = ("/internal/mcp/community-read", "community-read", 4, ("sub", "community", "action", "payload"))
 CONTRACT = {
     "topic_save": (WRITE_ROUTE, ("path", "nameEn", "nameKo", "order", "featured", "status", "mutationId"),
                    {"path": "physics/energy", "nameEn": "Energy", "nameKo": "에너지", "order": 3,

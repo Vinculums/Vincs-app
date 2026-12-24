@@ -1,5 +1,3 @@
-// ── OpenClaw SDK 계약 (검증본 미러) ──────────────────────────────────────────
-
 export type MemoryCorpusSearchResult = {
   corpus: string;
   path: string;
@@ -57,8 +55,6 @@ export type MemoryCorpusSupplement = {
   }): Promise<MemoryCorpusGetResult | null>;
 };
 
-// ── 설정 ─────────────────────────────────────────────────────────────────────
-
 export type VincSupplementOptions = {
   url: string;
   apiKey: string;
@@ -72,8 +68,6 @@ const CORPUS = "vinc";
 export const DOC_PREFIX = "vinc://doc/";
 export const NODE_PREFIX = "vinc://node/";
 export const HUB_SEARCH_LIMIT_MAX = 50;
-
-// ── 허브 JSON-RPC 클라이언트 ─────────────────────────────────────────────────
 
 type RpcBody = {
   error?: { code?: number; message?: string };
@@ -152,8 +146,6 @@ export async function callTool(
   return typeof text === "string" ? (JSON.parse(text) as Record<string, unknown>) : {};
 }
 
-// ── lookup 해석 ──────────────────────────────────────────────────────────────
-
 export function parseLookup(lookup: string): { doc?: string; node?: string } {
   if (lookup.startsWith(DOC_PREFIX)) return { doc: lookup.slice(DOC_PREFIX.length) };
   if (lookup.startsWith(NODE_PREFIX)) return { node: lookup.slice(NODE_PREFIX.length) };
@@ -171,8 +163,6 @@ function sliceLines(
   const rows = all.slice(from - 1, lineCount != null ? from - 1 + lineCount : undefined);
   return { content: rows.join("\n"), fromLine: from, lineCount: rows.length };
 }
-
-// ── 노드 렌더링 (인용 게이트 시맨틱) ─────────────────────────────────────────
 
 type GraphNode = {
   id: string;
@@ -224,8 +214,6 @@ export function renderNode(
   lines.push("", `citation: ${seedId}${seed?.ts ? ` (updated ${seed.ts})` : ""}`);
   return lines.join("\n");
 }
-
-// ── 검색·읽기 본체 ───────────────────────────────────────────────────────────
 
 export type CorpusSearchInput = Parameters<MemoryCorpusSupplement["search"]>[0];
 export type CorpusGetInput = Parameters<MemoryCorpusSupplement["get"]>[0];
@@ -332,8 +320,6 @@ export async function getCorpus(o: HubConnection, input: CorpusGetInput): Promis
     ...sliceLines(renderNode(seedId, r), input.fromLine, input.lineCount),
   };
 }
-
-// ── supplement 본체 ──────────────────────────────────────────────────────────
 
 export function createVincCorpusSupplement(options: VincSupplementOptions): MemoryCorpusSupplement {
   const o = hubConnection(options);

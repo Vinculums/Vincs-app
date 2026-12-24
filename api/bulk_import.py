@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 from engines import domain_hierarchy, mentions_link
-from store import bulk_csv, identifiers as ididx, path_index, pkns, validity
+from store import bulk_csv, identifiers as ididx, path_index, pkns
 from store.embedded_schema import wiki_pairs_open
 from store.querybase import DOC_MIRROR_PREFIX, _props_to_obj
 

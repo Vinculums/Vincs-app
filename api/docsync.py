@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from store import pkns, querybase, validity
-from typing import Any
 
 from . import docstore as ds
 from . import graphmd

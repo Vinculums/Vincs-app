@@ -13,7 +13,7 @@ import uuid
 from contextlib import contextmanager
 
 from . import pkns
-from .adapter_common import CHILD_FANOUT, OVERSAMPLE, Result, SearchFamily, exact_clause, filter_clause, fold_children
+from .adapter_common import CHILD_FANOUT, OVERSAMPLE, Result, SearchFamily, filter_clause, fold_children
 from .backend import Plan, ReadOnlyError
 from .embedded_contract import PLAN_TIMEOUT_S, TraversalBuilders, is_write, qpp_traversal
 from .write_batch import Batch, BatchSlot, flush

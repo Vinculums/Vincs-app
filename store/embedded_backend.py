@@ -19,7 +19,7 @@ from . import pkns, request_timing, step_timing
 from . import topic_conversion_guard
 from . import vec_matrix
 from .adapter_common import (CHUNK_FILTER_KEYS, OVERSAMPLE, Result,
-                             exact_clause, filter_clause)
+                             filter_clause)
 from .write_batch import Batch, BatchSlot, flush
 from .backend import ReadOnlyError
 from .embedded_contract import CONTRACT_CAPABILITIES, ContractReads, EmbeddedTx

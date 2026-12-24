@@ -12,7 +12,6 @@ CONFIG_FILE = "hosts.json"
 CONFIG_VERSION = 1
 WRITABLE = ("file", "section")
 SKILL_FORMATS = ("skill", "antigravity")
-ROLE_CMDS = ("sync", "resolve", "migrate", "rules")
 COMMENTS = {".toml": "# "}
 SYNC_STAMP = re.compile(r"(?:# )?<!-- vinc role sync: space (\S+), rev (\S+), contract hash (\S+) -->")
 LEGACY_STAMP = re.compile(r"(?:# )?<!-- vinc role source: rev \S+, contract hash \S+ -->")
@@ -74,11 +73,6 @@ def target_dir(raw: str, *, outside_home: bool = False) -> Path:
     if not outside_home and not _inside_home(path):
         raise ValueError(f"{path} is outside your home folder; pass --outside-home to use it")
     return path
-
-
-def _label(host: str) -> str:
-    got = host_adapters.builtin(host)
-    return got["label"] if got else host
 
 
 def _unverified(adapter: dict) -> int:

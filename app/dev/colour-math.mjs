@@ -11,7 +11,6 @@ export function hslToRgb(h, s, l) {
 }
 export const over = (fg, a, bg) => fg.map((v, i) => Math.round((v * a + bg[i] * (1 - a)) * 255) / 255);
 export const mixSrgb = (a, p, b) => a.map((v, i) => Math.round((v * p + b[i] * (1 - p)) * 255) / 255);
-export const q8 = (c) => c.map((v) => Math.round(v * 255) / 255);
 
 export const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
 export const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };

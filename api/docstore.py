@@ -14,7 +14,6 @@ from engines import domain_hierarchy
 from store import validity as _vy
 from store import failure_codes as fc, identifiers as ididx, pkns, querybase
 from store.backend import flag, operation
-from store.embedded_backend import DDL_GUARD
 from store.lexical import lex_text
 from store.querybase import DOC_MIRROR_PREFIX, doc_id_of, mirror_id, now_iso, validity_state
 from store.topic_conversion_guard import guard_active

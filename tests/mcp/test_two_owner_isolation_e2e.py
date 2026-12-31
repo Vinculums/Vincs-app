@@ -36,7 +36,6 @@ KEYS = {"vinc_sk_alice": ALICE, "vinc_sk_bob": BOB}
 SIDECAR_TOKEN = "sidecar-session-token"
 SHARED_WORD = "zanzibarquill"
 BOB_MARKS = ("bobexcerptmark", "bobtitlemark", "doc-bob-private")
-ALICE_MARKS = ("aliceexcerptmark", "doc-alice-own")
 ACCT_SEED = bytes((i * 11 + 5) & 0xFF for i in range(32))
 
 

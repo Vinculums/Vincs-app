@@ -4,7 +4,7 @@ import asyncio
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Sequence
 
 from vinc.sdk import AsyncVincClient, VincClient
 from vinc.sdk.agent_plan import AgentRun, afinish_run, finish_run

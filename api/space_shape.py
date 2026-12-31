@@ -32,7 +32,6 @@ ALIASES = {
     "options": ("rejected", "alternative_not_chosen", "options_considered"),
     "consequences": ("effects", "effect_on_existing_nodes"),
 }
-ALIAS_CANON = {alias: canon for canon, names in ALIASES.items() for alias in names}
 
 _DATE = re.compile(r"(?<!\d)20\d\d-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?(?!\d)")
 _ISSUE_KEY = re.compile(r"(?:^|-)(?:vin|lin)-?\d+(?:-|$)")

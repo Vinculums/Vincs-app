@@ -4,7 +4,7 @@ from __future__ import annotations
 import base64
 import json
 import os
-from typing import Any, Callable
+from typing import Any
 
 from store import run_review as _run_review
 from store import run_state as _run_state

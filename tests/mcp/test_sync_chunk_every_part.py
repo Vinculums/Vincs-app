@@ -16,7 +16,6 @@ from vinc_mcp import http_server, hub_http, hubhttp, syncclient
 pytestmark = pytest.mark.skipif(import_driver()[0] is None, reason="임베디드 드라이버(ladybug) 미설치")
 
 APPLY = ("POST", "/sync/apply-delta")
-DOCS_APPLY = ("POST", "/sync/docs-apply")
 
 
 def shrink(monkeypatch, body: int, items: int = 50) -> None:

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import re
 
 DEFECT_KINDS = ("parsing_or_gate_logic", "security_or_external_send", "data_schema_or_migration",
@@ -12,7 +11,6 @@ REVIEWS = ("full", "recheck", "spec")
 REVIEW_VERDICTS = ("pass", "fail")
 DEFECTS_MAX = 20
 REPRO_MAX = 1000
-BLOCK_MAX = 65536
 REASON_MAX = 200
 COVERS_MAX = 40
 TEST_NAME_MAX = 200
@@ -28,11 +26,6 @@ _PR_URL = re.compile(r"https://github\.com/([A-Za-z0-9_.-]{1,100})/([A-Za-z0-9_.
 _DEFECT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,31}")
 _SHA = re.compile(r"[0-9a-f]{7,40}")
 _TEST_PATH = re.compile(r"[\w.-]+(?:/[\w.-]+)*")
-_REPRO_REF = re.compile(r"[\w./-]+\.(?:py|mjs|cjs|js|ts|sh)\b|\btest_\w+|::\w")
-_REVIEW_BLOCK = re.compile(r"^(`{3,}|~{3,})[ \t]*review:?[ \t]*\n(.*?)\n[ \t]*\1[ \t]*$", re.M | re.S)
-_ROUTING_LINE = re.compile(r"^[ \t>*-]*routing:[ \t]*(.+)$", re.M | re.I)
-_PAIR = re.compile(r"([a-z_]+)=([A-Za-z_]+)")
-_BOOL = {"true": True, "yes": True, "false": False, "no": False}
 
 
 def _line(text: str) -> str:
@@ -185,22 +178,6 @@ def review(value) -> tuple[dict | None, str]:
     return out, ""
 
 
-def fail_problem(review: dict) -> str:
-    if review.get("verdict") != "fail":
-        return ""
-    if not review.get("head"):
-        return "a fail review names head, the commit sha it reviewed, so each defect's test can be run on it"
-    spec = review.get("spec") if review.get("review") == "spec" else ""
-    for i, d in enumerate(review.get("defects") or []):
-        repro = d.get("repro") or ""
-        if d.get("not_testable") or _REPRO_REF.search(repro) or (spec and spec in repro):
-            continue
-        return (f"review.defects[{i}].repro names the script path or the test that shows {d.get('id')}"
-                + (f", or the spec path {spec}" if spec else "")
-                + " (or the defect carries not_testable with a one-line reason)")
-    return ""
-
-
 def routing(value) -> tuple[dict | None, str]:
     if not isinstance(value, dict):
         return None, "routing is an object"
@@ -225,36 +202,3 @@ def readable_review(value) -> dict | None:
 
 def readable_routing(value) -> dict | None:
     return routing(value)[0]
-
-
-def review_of(report: str) -> tuple[dict | None, str]:
-    text = (report or "").replace("\r\n", "\n").replace("\r", "\n")
-    blocks = _REVIEW_BLOCK.findall(text)
-    if not blocks:
-        return None, "no review block"
-    body = blocks[-1][1]
-    if len(body.encode("utf-8")) > BLOCK_MAX:
-        return None, f"the review block is larger than {BLOCK_MAX} bytes"
-    try:
-        value = json.loads(body)
-    except json.JSONDecodeError as e:
-        return None, f"the review block is not valid JSON ({e.msg} at line {e.lineno})"
-    except (ValueError, RecursionError) as e:
-        return None, f"the review block is not valid JSON ({type(e).__name__})"
-    try:
-        return review(value)
-    except (ValueError, TypeError, RecursionError) as e:
-        return None, f"the review block could not be read ({type(e).__name__})"
-
-
-def routing_of(prompt: str) -> tuple[dict | None, str]:
-    lines = _ROUTING_LINE.findall(prompt or "")
-    if not lines:
-        return None, "no routing line"
-    pairs = dict(_PAIR.findall(lines[0]))
-    value: dict = {k: v for k, v in pairs.items() if k not in ("ci_only", "size")}
-    if "ci_only" in pairs:
-        value["ci_only"] = _BOOL.get(pairs["ci_only"].lower(), pairs["ci_only"])
-    if "size" in pairs:
-        value["size"] = pairs["size"].upper()
-    return routing(value)

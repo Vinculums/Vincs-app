@@ -162,17 +162,6 @@ def findings(hits, known: set[str], validity: dict[str, dict]) -> list[dict]:
     return out
 
 
-def _describe(item: dict) -> str:
-    reason = item["reason"]
-    if reason == "superseded":
-        return f"superseded: cite [[{item['successor']}]] instead"
-    if reason == "historical":
-        return "historical with no successor: cite the current fact instead"
-    if reason == "not_graph_id":
-        return "not a graph id (legacy id or file name)"
-    return "not in the graph"
-
-
 def offline_result(*, manifest: str, roots: list[str]) -> dict:
     result = {"kind": "refs.check", "status": 0, "cited": 0, "missing": [], "manifest": manifest,
               "executed": True}
@@ -201,43 +190,6 @@ def offline_result(*, manifest: str, roots: list[str]) -> dict:
             "message": f"{len(result['invalid'])} citations are superseded, historical or not graph ids. "
                        "Cite the successor or the current fact."})
     return result
-
-
-def offline_check(*, manifest: str = MANIFEST, roots: list[str] | None = None,
-                  scan=None, load=None) -> int:
-    roots = roots or [ROOT]
-    if not os.path.exists(manifest):
-        print(f"[gate_graph_refs] BLOCK — 매니페스트가 없다: {manifest}\n"
-              f"  `python scripts/refresh_graph_refs.py` 로 만들고 커밋할 것.")
-        return 2
-    known = (load or load_manifest)(manifest)
-    if scan is not None:
-        hits, skipped = scan(), []
-    elif roots == [ROOT]:
-        hits, skipped = _walk(ROOT)
-    else:
-        hits, skipped = scan_roots_full(roots)
-    if skipped:
-        print(f"[gate_graph_refs] NOTE — 스캔하지 않은 확장자의 파일 {len(skipped)}개에 "
-              f"인용이 있다(대조 안 됨). 확장자를 넓히거나 VINC_REFS_EXT 에 넣을 것:")
-        for rel in skipped[:8]:
-            print(f"  (skipped) {rel}")
-        if len(skipped) > 8:
-            print(f"  … 외 {len(skipped) - 8}개")
-    bad = findings(hits, known, load_validity(manifest))
-    if bad:
-        print(f"[gate_graph_refs] BLOCK — 쓸 수 없는 인용 {len(bad)}건 "
-              f"(매니페스트 {len(known)}개 대조)")
-        for item in bad:
-            print(f"  {item['file']}:{item['line']}  [[{item['ref']}]]  {_describe(item)}")
-        print("\n  고치는 법: 대체된 노드는 후속 id 로, 후속 없이 만료된 노드는 지금 사실을 담은\n"
-              "  노드로, 그래프 id 가 아닌 것(두 칸 구 문서 id·메모리 파일 이름)은 실재하는 id 로\n"
-              "  바꾼다. 그래프에 방금 썼다면 `python scripts/refresh_graph_refs.py` 로 매니페스트를\n"
-              "  갱신해 같은 커밋에 넣을 것 — 매니페스트가 낡으면 이 게이트가 거짓말한다.")
-        return 1
-    print(f"[gate_graph_refs] PASS — 인용 {len(hits)}건 전부 실재 "
-          f"(매니페스트 {len(known)}개, root={roots[0]})")
-    return 0
 
 
 def _citable(ident: str) -> bool:
@@ -320,40 +272,6 @@ def verify_nodes(ids: list[str], *, call=None, validity: dict | None = None,
         else:
             print(f"  [miss] {node_id}: not found in this graph")
     return alive, unreachable
-
-
-def live_check(*, scan=scan_repo, fetch=fetch_docs, verify=verify_nodes) -> int:
-    if not os.environ.get("VINC_REMOTE_MCP_TOKEN"):
-        print("[check] VINC_REMOTE_MCP_TOKEN 미설정 — 라이브 대조는 키가 필요하다",
-              file=sys.stderr)
-        return 2
-    hits = [h for h in scan() if is_citation(h[2])]
-    cited = sorted({r for _, _, r in hits})
-    cited_nodes = [r for r in cited if r.startswith(NODE_KINDS)]
-    cited_docs = [r for r in cited if not r.startswith(NODE_KINDS)]
-    live_docs = set(fetch())
-    alive_nodes, unreachable = verify(cited_nodes)
-    alive_nodes = set(alive_nodes)
-    if unreachable:
-        print(f"::notice::라이브 대조를 완료하지 못했다 — 노드 {len(unreachable)}건을 "
-              "물어보지 못했다(원격 도달 실패). 인용이 썩었다는 뜻이 아니다.")
-        return 0
-    dead = ([d for d in cited_docs if d not in live_docs]
-            + [n for n in cited_nodes if n not in alive_nodes])
-    if dead:
-        print(f"[check] 죽은 인용 {len(dead)}건 — 코드가 가리키는 id 가 라이브 그래프에 없다.",
-              file=sys.stderr)
-        where = {}
-        for path, lineno, ref in hits:
-            where.setdefault(ref, []).append(f"{path}:{lineno}")
-        for ref in sorted(dead):
-            print(f"  [dead] {ref} — {', '.join(where.get(ref, ['?']))}", file=sys.stderr)
-        print("  그래프 쪽이 옳으면 인용을 후속 id 로 옮기고, 코드 쪽이 옳으면 "
-              "노드를 복원한 뒤 refresh 로 매니페스트를 갱신한다.", file=sys.stderr)
-        return 1
-    print(f"[check] 인용 {len(cited)}종 전부 라이브에 실재 "
-          f"(문서 {len(cited_docs)} · 노드 {len(cited_nodes)})")
-    return 0
 
 
 def refresh(*, manifest: str = MANIFEST, root: str = ROOT,

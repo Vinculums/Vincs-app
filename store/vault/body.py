@@ -5,7 +5,6 @@ from .name import VaultError, fold_case
 __origin__ = ("relate-markdown/src/body.rs from Relate (github.com/relatedb/relate) at commit "
               "53431c3df282014dbbaf4b02eb9cbedb86013f1e, Apache-2.0; ported to Python and changed by Vinc")
 
-BODY_KEY = "body"
 ATX_PREFIX = "## "
 
 

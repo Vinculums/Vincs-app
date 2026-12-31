@@ -65,7 +65,6 @@ DOC_PUT_NAME = "vinc_doc_put"
 DOC_PUT_DESCRIPTION = ("Save a canonical document to the user's Vinc graph, or edit one by its "
                        "document id. When editing, pass the content_hash you read with "
                        "vinc_doc_get as expected_content_hash so a newer edit is not overwritten.")
-WRITE_TOOL_NAMES = (INGEST_NAME, DOC_PUT_NAME)
 
 
 class IngestArgs(BaseModel):

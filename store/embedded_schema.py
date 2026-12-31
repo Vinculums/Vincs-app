@@ -22,8 +22,6 @@ _EVIDENCE_RELS: tuple[str, ...] = _gen.evidence_rels_v3
 
 SCHEMA_VERSION = _gen.schema_version
 
-PATH_INDEX_VERSION = _gen.path_index_version
-
 INDEX_RELS: tuple[str, ...] = _gen.index_rels
 
 LEX_INDEX_KEY = "lex_index"

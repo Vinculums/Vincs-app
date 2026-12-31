@@ -27,7 +27,7 @@ from .envflag import truthy
 from .open_diagnostics import emit_open_failure
 from .write_waits import WRITE_WAITS
 from .config import StoreConfig
-from .embedded_schema import (ENTITY_TYPES_VERSION, VALIDITY_STRINGS_DROP_VERSION, drop_statements, INDEX_RELS, DOMAIN_HIERARCHY_VERSION,
+from .embedded_schema import (ENTITY_TYPES_VERSION, VALIDITY_STRINGS_DROP_VERSION, drop_statements, DOMAIN_HIERARCHY_VERSION,
                               EPISODE_TIME_BACKFILL_VERSION, LEX_INDEX_KEY,
                               NODE_VEC_REKEY_VERSION, SCHEMA_VERSION, VALIDITY_PRECISION_VERSION,
                               migration_statements, node_table_specs,

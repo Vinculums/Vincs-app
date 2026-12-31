@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-from typing import Any
 
 from .compiler import ContextItem, ContextPlan, ContextRequest, EvidenceRef, PolicyReader
 from .errors import VincError, VincNotFound

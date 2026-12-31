@@ -192,10 +192,3 @@ def relink(store, rows: list[dict]) -> int:
         link_node(store, r["label"], r["key"], r.get("domain"))
         n += 1
     return n
-
-
-def subtree_scoped_cypher(label: str, *, depth: int = MAX_DEPTH) -> str:
-    pk = DOMAIN_LABELS[label]
-    return (f"MATCH (root:Domain {{name: $domain}})-[:PARENT_OF*0..{depth}]->(d:Domain)"
-            f"<-[:IN_DOMAIN]-(n:{label}) WHERE n.owner_id = $owner "
-            f"RETURN n.{pk} AS id, n.title AS title, d.name AS domain")

@@ -13,7 +13,7 @@ from . import type_contract as tc
 from .type_ratify import person_source
 from .type_vocab import STATUS_PROPOSED
 
-PERSON, SYNC, PACK, IMPORT, TEMPLATE = "person", "sync", "pack", "import", "template"
+PERSON, PACK, IMPORT, TEMPLATE = "person", "pack", "import", "template"
 MERGE_PREFIX = tc.DECISION_PREFIX + "merge-"
 UNDO_PREFIX = tc.DECISION_PREFIX + "unmerge-"
 NEW_DAYS = 30

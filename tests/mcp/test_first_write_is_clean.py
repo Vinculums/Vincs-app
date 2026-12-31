@@ -19,8 +19,6 @@ PACK = ROOT / "starter-packs" / "agents" / "default-agents.json"
 CURATOR = "concept:agent-curator"
 DAY = guide.EXAMPLE_DATE
 
-WARNING_FREE = {"executed": True, "warnings": []}
-
 
 class SpaceBridge(Bridge):
     def __init__(self, app):

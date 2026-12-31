@@ -10,7 +10,7 @@ from vinc_rag.exact import exact_terms, occurrences
 from store import validity as _vy
 from store.config import load_config
 from store.backend import Filter, flag, open_store, operation, search as store_search
-from store import envflag, identifiers as ididx, pkns
+from store import identifiers as ididx, pkns
 from store import search_temporal as temporal
 from store.adapter_common import EXACT_SCAN_CAP
 from store.embedded_backend import node_vector_generation, vector_generation
@@ -26,7 +26,6 @@ from store.querybase import (
     execute,
     is_conventions_chunk_id,
     normalize_query_tokens,
-    validity_state,
 )
 
 

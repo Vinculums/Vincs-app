@@ -81,11 +81,6 @@ class Encoder:
         self._load()
         return len(self._counter.encode(text).ids)
 
-    def split_for_embed(self, text: str, max_tokens: int = 500) -> list[str]:
-        from store.chunking import chunk_doc
-        parts = chunk_doc(text, max_tokens=max_tokens, count=self.count_tokens)
-        return [p["text"] for p in parts if p["text"].strip()] or [text]
-
     def encode(self, texts: list[str], kind: str = "passage") -> list[list[float]]:
         out: list[list[float]] = []
         for i in range(0, len(texts), self.batch):

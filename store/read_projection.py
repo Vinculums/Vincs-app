@@ -4,7 +4,6 @@ from typing import Any
 
 from store.querybase import interval_of
 
-DETAILS = ("summary", "full")
 SUMMARY = "summary"
 FULL = "full"
 GRAPH_NODE_KEYS = ("id", "label", "kind", "domain", "degree", "rev", "ppr_recent")
